@@ -2,7 +2,7 @@
    Independiente: todo vive en el navegador del abogado (localStorage). El portal del cliente
    recibe una copia cifrada con su código (AES-GCM, clave derivada con PBKDF2). */
 (function(){
-if(!/modo=abo/.test(location.search)||/#ficha=/.test(location.hash))return;
+if(!(/modo=abo/.test(location.search)||/abogado/.test(location.pathname)))return;if(/#ficha=/.test(location.hash)&&!/abogado/.test(location.pathname))return;
 const $=id=>document.getElementById(id);
 const esc=s=>String(s??"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
 const ymd=x=>`${x.getFullYear()}-${String(x.getMonth()+1).padStart(2,"0")}-${String(x.getDate()).padStart(2,"0")}`;
@@ -169,4 +169,5 @@ async function darAcceso(a){
 }
 
 pinta();
+window.DESPACHO={db:()=>DB,sel:id=>{SEL=id;pinta()}};
 })();

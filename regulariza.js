@@ -193,7 +193,7 @@ const frase=[R.tipo&&("Es una "+R.tipo.toLowerCase()+"."),/compr/.test(norm(R.ca
 $("b_fic").onclick=()=>{$("relato").value=frase;$("b_ordenar").click()};
 const cod=o=>{const b=new TextEncoder().encode(JSON.stringify(o));let s="";b.forEach(x=>s+=String.fromCharCode(x));return btoa(s).replace(/\+/g,"-").replace(/\//g,"_").replace(/=+$/,"")};
 $("b_pide").onclick=()=>{const L=[...$("pide").querySelectorAll("input[type=checkbox]:checked")].map(x=>x.value);const o=$("pide_otro").value.trim();if(o)L.push(o);if(!L.length)return;
- const link=location.origin+location.pathname.replace(/index\.html$/,"")+"cliente#pide="+encodeURIComponent(JSON.stringify(L))+"&f="+cod(F);
+ const link=location.origin+"/#pide="+encodeURIComponent(JSON.stringify(L))+"&f="+cod(F);
  window.open(`https://wa.me/${F.tel?"52"+F.tel:""}?text=${encodeURIComponent(`Hola ${(F.nombre||"").split(" ")[0]}, para avanzar con tu asunto necesito: ${L.join(", ")}. Aquí puedes enviarlos: ${link}`)}`,"_blank")};
 /* casos espejo */
 function espejo(){const D=window.getDATA&&getDATA();if(!D){setTimeout(espejo,500);return}
@@ -247,7 +247,7 @@ $("b_dem_usar").onclick=()=>{if(!$("demanda").innerText.trim()){$("b_plan").clic
 /* ---------- Vista de abogado: bandeja de fichas (/abogado) ---------- */
 (function(){
 const $=s=>document.getElementById(s),esc=s=>String(s??"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
-const q=new URLSearchParams(location.search);if(q.get("modo")!=="abo"||/ficha=/.test(location.hash))return;
+const q=new URLSearchParams(location.search);if(!(q.get("modo")==="abo"||/abogado/.test(location.pathname)))return;if(/ficha=/.test(location.hash)&&!/abogado/.test(location.pathname))return;
 document.querySelector('#modo button[data-m="abo"]').click();
 const EJ={nombre:"Mario Pérez Ruiz",tel:"3312345678",fecha:new Date().toISOString().slice(0,10),via:"usu",via_nombre:"usucapión",relato:"Mi tío me vendió la casa en 2014; la señora que aparece en el Registro ya no vive ahí.",notas:[],
  respuestas:{tipo:"Casa o terreno en ciudad",causa:"Lo compré",doc_causa:"Sí, el original",doc_mismo_vendedor:"Aquí dice que quien vende es ROBERTO GARCIA LOPEZ. ¿Es la misma persona que aparece como dueña en el Registro? → No, es otra persona",doc_ratificado:"No veo que este contrato se haya ratificado. ¿Lo llevaron con algún notario, juez o al Registro? → No",doc_precio:"¿Ya pagaste todo el precio? → Sí, todo y tengo recibos",desde:"2014",registro:"De otra persona",localizable:"No",reclamo:"Nunca",servicios:"A mi nombre",testigos:"Sí",certificado:"No, me falta sacarlo"},
@@ -255,10 +255,12 @@ const EJ={nombre:"Mario Pérez Ruiz",tel:"3312345678",fecha:new Date().toISOStri
 const cod=o=>{const b=new TextEncoder().encode(JSON.stringify(o));let s="";b.forEach(x=>s+=String.fromCharCode(x));return btoa(s).replace(/\+/g,"-").replace(/\//g,"_").replace(/=+$/,"")};
 let B=[];try{B=JSON.parse(localStorage.getItem("bandeja")||"[]")}catch(e){}
 const sec=document.createElement("section");sec.className="panel";sec.id="s_bandeja";
-sec.innerHTML=`<div class="row" style="justify-content:space-between;align-items:flex-start"><div><h2>Bandeja de fichas</h2><p class="tiny">Cada cliente que termina la conversación en <a href="cliente">/cliente</a> te manda su ficha por WhatsApp; al abrirla queda aquí.</p></div><div class="row"><a class="tag" href="cliente" target="_blank" rel="noopener">Abrir la vista del cliente</a></div></div>
+sec.innerHTML=`<div class="row" style="justify-content:space-between;align-items:flex-start"><div><h2>Bandeja de fichas</h2><p class="tiny">Cada cliente que termina la conversación en <a href="/">la página del cliente</a> te manda su ficha por WhatsApp; al abrirla queda aquí.</p></div><div class="row"></div></div>
 <table class="tb" style="margin-top:8px"><thead><tr><th>Cliente</th><th>Recibida</th><th>Camino probable</th><th>Documentos</th><th></th></tr></thead><tbody>
 ${B.map(x=>`<tr><td><b>${esc(x.nombre)}</b></td><td>${esc(x.fecha)}</td><td>${esc(x.via)}</td><td>${x.docs}</td><td><a href="#ficha=${x.h}" data-h="${x.h}">Abrir ficha</a></td></tr>`).join("")}
 <tr><td><b>${EJ.nombre}</b> <span class="ver">ejemplo</span></td><td>${EJ.fecha}</td><td>${EJ.via_nombre}</td><td>1</td><td><a href="#ficha=${cod(EJ)}" data-h="ej">Abrir ficha</a></td></tr></tbody></table>`;
 const host=$("s_chat");host.parentNode.insertBefore(sec,host);
 sec.querySelectorAll("a[data-h]").forEach(a=>a.setAttribute("href",location.pathname+a.getAttribute("href")));
 })();
+
+window.addEventListener("hashchange",()=>{if(/ficha=/.test(location.hash))location.reload()});

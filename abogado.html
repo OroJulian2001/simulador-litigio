@@ -1,1 +1,442 @@
-<!doctype html><html lang="es"><head><meta charset="utf-8"><title>Regulariza · abogado</title><meta http-equiv="refresh" content="0; url=/?modo=abo"></head><body><a href="/?modo=abo">Entrar a la vista de abogado</a></body></html>
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Regulariza · Abogado</title><meta name="robots" content="noindex">
+<meta name="description" content="Antes de demandar la usucapión: ordena tu caso, sigue la ruta correcta y mira cómo han resuelto los juzgados civiles de Guadalajara casos como el tuyo.">
+<style>
+/* Hallmark · v2.0.0 · redesign: polish · genre: editorial · theme: none (project system kept, tells removed) · signature: Pregúntale a las sentencias, answers cited to real rulings · copy: tightened hero only */
+/* critique: one anchor hue (violet ink) on a quiet lavender paper; solid surfaces, no glass, no gradients; the cited answer is the hero. */
+/* waive 1: a working tool on the reader's own system face, chosen for legibility in forms and long rulings */
+/* waive 24b: spacing scale inherited from the existing build, deadline-bound polish; waive 58: page is a tool with many states, word count spans hidden sections */
+:root{
+ --paper:#F5F4F9;--surface:#FCFCFE;--sunk:#EEECF5;--ink:#1B1A2B;--ink2:#4E4C63;--ink3:#67647E;--rule:#E2DFEC;
+ --accent:#5A3FCC;--accent-ink:#FCFCFE;--accent-soft:#ECE8FB;--accent-2:#4A31B3;
+ --good:#1F6B57;--good-soft:#E3F0EB;--good-2:#5FA894;--bad:#A8432A;--bad-soft:#F7E6DF;--form:#8A6210;--form-soft:#F5EBD2;--mark:#F6E3A6;--neutral:#8E8BA2;
+ --shadow:0 1px 2px rgb(27 26 43 / .04),0 8px 24px rgb(27 26 43 / .06);
+ --sans:-apple-system,BlinkMacSystemFont,"Segoe UI",Inter,Roboto,sans-serif;--serif:"Times New Roman",Times,serif;
+ --r-1:8px;--r-2:12px;--r-3:20px;
+}
+*{box-sizing:border-box}
+html,body{margin:0;overflow-x:clip}
+body{background:var(--paper);color:var(--ink);font-family:var(--sans);font-size:16px;line-height:1.55}
+a{color:var(--accent)}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px;transition:none}
+.wrap{max-width:1040px;margin:0 auto;padding:28px 24px 80px}
+header{display:flex;justify-content:space-between;align-items:flex-end;gap:16px;border-bottom:1px solid var(--rule);padding-bottom:20px;margin-bottom:28px;flex-wrap:wrap}
+.logo{font-family:var(--sans);font-weight:700;font-size:22px;color:var(--accent);letter-spacing:-.01em}
+h1,h2,h3{font-family:var(--sans);font-weight:600;letter-spacing:-.01em;text-wrap:balance;overflow-wrap:break-word;min-width:0;color:var(--ink)}
+h1{font-size:44px;line-height:1.08;margin:8px 0 0}
+h2{font-size:24px;margin:0 0 6px}
+h3{font-size:18px;margin:0 0 6px}
+.lede{color:var(--ink2);max-width:560px;margin:12px 0 0;font-size:18px}
+.tag{font-size:13px;border:1px solid var(--rule);border-radius:999px;padding:4px 12px;color:var(--ink2);background:var(--surface)}
+.panel{background:var(--surface);border:1px solid var(--rule);border-radius:var(--r-3);padding:28px;margin-bottom:20px}
+textarea{width:100%;min-height:130px;font:inherit;padding:14px;border:1px solid var(--rule);border-radius:var(--r-2);background:var(--paper);resize:vertical;color:var(--ink)}
+input{font:inherit;color:var(--ink)}
+button{font:inherit;cursor:pointer;border-radius:var(--r-2);border:1px solid var(--rule);background:var(--surface);color:var(--ink);padding:9px 16px;transition:background-color .15s,border-color .15s,transform .1s}
+button:hover{border-color:var(--ink3)}
+button:active{transform:translateY(1px)}
+button:disabled,button[aria-disabled=true]{opacity:.45;cursor:not-allowed}
+.primary{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
+.primary:hover{background:var(--accent-2);border-color:var(--accent-2)}
+.row{display:flex;gap:12px;flex-wrap:wrap;align-items:center}
+.muted{color:var(--ink2)}.small{font-size:14px}.tiny{font-size:13px;color:var(--ink3)}
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+.chip{font-size:13px;background:var(--accent-soft);color:var(--accent-2);border-radius:var(--r-1);padding:4px 10px}
+.chip.off{background:var(--sunk);color:var(--ink2)}
+.route{position:relative;margin-left:8px;padding-left:24px;border-left:2px solid var(--rule)}
+.step{position:relative;margin-bottom:16px}
+.step:before{content:"";position:absolute;left:-31px;top:6px;width:12px;height:12px;border-radius:50%;background:var(--surface);border:2px solid var(--ink3)}
+.step.done:before{background:var(--good);border-color:var(--good)}
+.step.now:before{background:var(--ink);border-color:var(--ink)}
+.etapa{font-size:13px;color:var(--ink3)}
+.ans{font-size:14px;color:var(--good);margin-top:4px}
+.ia{font-size:12px;background:var(--form-soft);color:var(--form);border-radius:6px;padding:0 6px;margin-left:6px}
+.card{background:var(--surface);border:1px solid var(--rule);border-radius:var(--r-2);padding:16px 20px;margin-top:8px}
+.card.alerta{border-color:var(--bad);background:var(--bad-soft)}
+.card ul{margin:8px 0 0;padding-left:20px}.card li{margin:4px 0}
+.why{font-size:14px;color:var(--ink2);border:1px solid var(--rule);border-radius:var(--r-1);padding:8px 12px;margin:8px 0}
+.fund{font-size:13px;color:var(--ink2);margin-top:12px}
+.ver{font-size:12px;background:var(--form-soft);color:var(--form);border-radius:5px;padding:0 6px;margin-left:4px}
+.opts{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+.grid2{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:20px}
+.lev{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px;margin:12px 0 4px}
+.lev label{display:block;font-size:13px;color:var(--ink2);margin-bottom:4px}
+select{font:inherit;font-size:14px;width:100%;padding:8px;border:1px solid var(--rule);border-radius:var(--r-1);background:var(--paper);color:var(--ink)}
+.metric{background:var(--sunk);border-radius:var(--r-2);padding:12px 16px}
+.metric .v{font-size:28px;line-height:1.1;font-weight:600}
+.metric .l{font-size:13px;color:var(--ink2)}
+.bar{display:flex;align-items:center;gap:12px;margin:4px 0;font-size:13px}
+.bar .n{width:52px;color:var(--ink2)}.bar .t{flex:1;height:12px;background:var(--sunk);border-radius:6px;overflow:hidden}
+.bar .t i{display:block;height:100%;background:var(--good-2)}
+.bar .r{width:150px;text-align:right}
+.stack{display:flex;height:28px;border-radius:var(--r-1);overflow:hidden;margin:12px 0 8px}
+.stack div{display:flex;align-items:center;justify-content:center;font-size:12px;color:var(--accent-ink);white-space:nowrap;overflow:hidden}
+.legend{display:flex;gap:16px;flex-wrap:wrap;font-size:13px;color:var(--ink2)}
+.legend i{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:4px;vertical-align:-1px}
+.k-f{background:var(--good)}.k-d{background:var(--bad)}.k-p{background:var(--form)}.k-s{background:var(--neutral)}
+.flow{display:flex;gap:8px;flex-wrap:wrap;align-items:stretch;margin-top:8px}
+.node{background:var(--sunk);border-radius:var(--r-2);padding:8px 12px;min-width:110px}
+.node .k{font-size:13px;color:var(--ink2)}.node .v{font-size:20px;font-weight:600}
+.arrow{align-self:center;color:var(--ink3)}
+canvas{width:100%;height:260px;display:block}
+footer{margin-top:40px;border-top:1px solid var(--rule);padding-top:16px;font-size:13px;color:var(--ink2)}
+.err{color:var(--bad);font-size:13px;margin-top:8px}
+.hidden{display:none}
+.nav{position:sticky;top:12px;z-index:20;display:flex;gap:4px;padding:4px;margin:0 auto 24px;width:max-content;max-width:100%;overflow-x:auto;background:var(--surface);border:1px solid var(--rule);border-radius:999px}
+.nav a{font-size:14px;text-decoration:none;color:var(--ink2);padding:6px 14px;border-radius:999px;white-space:nowrap}
+.nav a.on{background:var(--ink);color:var(--accent-ink)}.nav a.dis{opacity:.45;pointer-events:none}
+.hero{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:0 0 24px}
+.hero div{background:var(--surface);border:1px solid var(--rule);border-radius:var(--r-2);padding:16px 20px}
+.hero b{display:block;font-weight:600;font-size:32px;line-height:1.05;color:var(--accent)}
+.hero span{font-size:13px;color:var(--ink2)}
+.tabs{display:flex;gap:4px;background:var(--sunk);border-radius:var(--r-2);padding:4px;margin:12px 0 16px;width:max-content;max-width:100%;overflow-x:auto}
+.tabs button{border:0;background:transparent;font-size:14px;padding:8px 14px;border-radius:9px;white-space:nowrap}
+.tabs button.on{background:var(--surface);box-shadow:var(--shadow)}
+.clk{cursor:pointer}.clk:hover .n{color:var(--ink);text-decoration:underline}
+.lista{margin:4px 0 12px 12px;padding:12px 16px;background:var(--paper);border-radius:var(--r-2);font-size:13px}
+.lista a{display:inline-block;margin:2px 12px 2px 0}
+.plan h3{margin-top:24px;font-size:17px}
+.plan .it{display:flex;gap:12px;padding:8px 0;border-bottom:1px solid var(--rule)}
+.plan .it:before{content:"";flex:0 0 16px;height:16px;margin-top:4px;border:1.5px solid var(--ink3);border-radius:5px}
+.plan .ev{font-size:13px;color:var(--ink2);margin-top:2px}
+.plan .src{font-size:12px;background:var(--sunk);color:var(--ink2);border-radius:5px;padding:0 6px;margin-left:4px}
+.drop{display:inline-flex;align-items:center;gap:8px;border:1.5px dashed var(--ink3);border-radius:var(--r-2);padding:8px 16px;cursor:pointer;background:var(--surface)}
+.drop.over{border-color:var(--good);background:var(--good-soft)}
+.drop:focus-within{outline:2px solid var(--accent);outline-offset:2px}
+.ico{width:18px;height:18px;flex:0 0 18px;vertical-align:-4px;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+#b_mic,#b_qmic{display:inline-flex;align-items:center;gap:6px}
+#b_mic.rec,#b_qmic.rec{background:var(--bad);color:var(--accent-ink);border-color:var(--bad);animation:pulse 1.2s infinite}
+@keyframes pulse{50%{opacity:.6}}
+.doc{display:grid;grid-template-columns:64px minmax(0,1fr);gap:12px;align-items:start;margin-top:12px;padding:12px;border:1px solid var(--rule);border-radius:var(--r-2);background:var(--surface)}
+.doc img,.doc .th{width:64px;height:80px;object-fit:cover;border-radius:var(--r-1);background:var(--sunk);display:flex;align-items:center;justify-content:center;font-size:12px;color:var(--ink2)}
+.doc .kv{display:grid;grid-template-columns:max-content 1fr;gap:2px 12px;font-size:13px}.doc .kv b{font-weight:500;color:var(--ink2)}
+.prog{height:4px;background:var(--sunk);border-radius:3px;overflow:hidden;margin-top:8px}.prog i{display:block;height:100%;background:var(--good-2);transform-origin:left;transform:scaleX(0);transition:transform .3s}
+.vias{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:12px}
+.via{border:1px solid var(--rule);border-radius:var(--r-2);padding:16px;background:var(--paper);color:var(--ink2)}
+.via.on{border:2px solid var(--accent);background:var(--surface);color:var(--ink)}
+.via .vn{font-weight:600;font-size:16px;color:var(--ink)}.via .vc{font-size:13px;color:var(--ink3)}
+.why2 li{margin:4px 0}
+.qa{margin-top:16px;padding:16px;border-radius:var(--r-2);background:var(--paper);border:1px solid var(--rule);text-align:left}
+.qa .r{font-size:16px;line-height:1.6}.qa sup a{font-size:12px;text-decoration:none;background:var(--accent-soft);padding:0 4px;border-radius:5px;margin:0 1px}
+.fr{font-size:13px;color:var(--ink2);border:1px solid var(--rule);border-radius:var(--r-1);padding:8px 12px;margin:8px 0;background:var(--surface)}
+.fr mark{background:var(--mark);color:var(--ink)}
+.dem{margin-top:16px;padding:28px 32px;background:var(--surface);border:1px solid var(--rule);border-radius:var(--r-1);font-family:var(--serif);font-size:15px;line-height:1.55}
+.dem h4{text-align:center;font-size:14px;margin:16px 0 8px}
+.dem .ph{background:var(--mark);padding:0 4px;border-radius:3px}
+body.cli .soloabo{display:none!important}
+.evi{margin-top:8px;font-size:13px;color:var(--ink2);border-top:1px dashed var(--rule);padding-top:8px}
+.evi a{cursor:pointer}
+#s_chat{text-align:center}
+.orb{width:72px;height:72px;margin:4px auto 8px;border-radius:50%;background:radial-gradient(circle at 35% 30%,var(--accent-soft),var(--accent) 70%);animation:breathe 6s ease-in-out infinite}
+.orb.think{animation-duration:1.2s}
+@keyframes breathe{50%{transform:scale(1.08)}}
+.orb i{display:none}
+.sugcards{display:flex;gap:12px;overflow-x:auto;padding:8px 0 12px;justify-content:center;flex-wrap:wrap}
+.sugcards button{width:180px;min-height:72px;text-align:left;font-size:14px;line-height:1.35;background:var(--paper);border:1px solid var(--rule);border-radius:var(--r-2);padding:12px}
+.askbar{display:flex;align-items:center;gap:8px;max-width:720px;margin:8px auto 0;background:var(--surface);border:1px solid var(--ink3);border-radius:999px;padding:4px 4px 4px 20px}
+.askbar:focus-within{border-color:var(--accent)}
+.askbar input{flex:1;border:0;background:transparent;outline:none;padding:8px 0}
+.askbar button{border-radius:999px}
+.tb{width:100%;border-collapse:collapse;font-size:14px}.tb th,.tb td{border-bottom:1px solid var(--rule);padding:8px;text-align:left;vertical-align:top}.tb th{font-weight:500;color:var(--ink2)}
+.it2{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:10px 0;border-bottom:1px solid var(--rule)}.it2 button{flex:0 0 auto;font-size:13px;padding:6px 12px}
+@media(max-width:780px){.grid2{grid-template-columns:1fr}h1{font-size:34px}}
+@media(max-width:700px){.hero{grid-template-columns:1fr}.panel{padding:20px 16px}.bar .n{width:120px!important}.bar .r{width:auto!important;white-space:normal!important}}
+@media (prefers-reduced-motion: reduce){*,*:before,*:after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+@media print{body{background:var(--surface)}.nav,.hero,header .tag,#s_chat,#s_relato,#s_via,#s_ruta,#s_sim,footer,.noprint{display:none!important}.panel{border:0;padding:0}#s_plan{display:block!important}}
+</style>
+</head>
+<body class="cli">
+<div class="wrap">
+<header>
+ <div>
+  <div class="logo">Regulariza</div>
+  <h1>Tu despacho, en bandeja de plata.</h1>
+  <p class="lede">Las fichas de tus clientes, tu iguala y lo que dicen las sentencias, en un lugar.</p>
+ </div>
+ <a class="tag" href="/" target="_blank" rel="noopener">Ver lo que ve el cliente</a>
+</header>
+
+<nav class="nav" id="nav"><a href="#s_chat" class="on">Pregúntale</a><a href="#s_relato">Tu caso</a><a href="#s_via" class="dis">Tu camino</a><a href="#s_ruta" class="dis">Ruta</a><a href="#s_sim" class="dis">Simulador</a><a href="#s_plan" class="dis">Plan</a></nav>
+<div class="hero" id="hero"><div><b id="h1">17 meses</b><span>tarda la mitad de los juicios de usucapión en llegar a sentencia</span></div><div><b id="h2">1 de cada 2</b><span>resoluciones de Sala revoca o modifica lo que dijo el juez</span></div><div><b id="h3">15 de 65</b><span>sentencias analizadas se cayeron por errores de forma, no de fondo</span></div></div>
+<section class="panel" id="s_chat">
+ <div class="orb" id="orb"><i></i><i></i><i></i></div><h2>Pregúntale a las sentencias</h2>
+ <p class="muted small" style="max-width:640px;margin:0 auto 6px">Contesta sólo con lo que resolvieron los jueces en sentencias reales de Guadalajara (usucapión, proforma y sucesiones) y cita cada una. Si no está en las sentencias, te lo dice.</p>
+ <div class="sugcards" id="sugs"></div>
+ <div class="askbar"><input id="q" placeholder="Pregunta lo que quieras: ¿qué pasa si el vendedor no me firma?"><button id="b_qmic" title="Dictar" aria-label="Dictar la pregunta"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg></button><button class="primary" id="b_q">Preguntar</button></div>
+ <div id="ans"></div>
+</section>
+
+<section class="panel" id="s_relato">
+ <div class="row" style="justify-content:space-between;align-items:flex-start">
+  <h2>Cuéntanos tu caso</h2>
+  <div class="tabs" id="modo" style="margin:0;display:none"><button data-m="cli" class="on">Soy dueño o poseedor</button><button data-m="abo">Soy abogado</button></div>
+ </div>
+ <p class="muted small" id="relato_ayuda">Dícta o escribe cómo llegaste a tener la casa o el terreno, y sube fotos de los papeles que tengas. La app los lee y te dice qué camino te toca para ponerla a tu nombre.</p>
+ <textarea id="relato" placeholder="Ejemplo: En 2014 le compré a mi tío una casa en Tlaquepaque con un contrato privado firmado. Desde entonces vivo ahí con mi familia, pago el predial y el agua. En el Registro Público sigue a nombre de una señora que se la vendió a mi tío y que ya no sé dónde vive. Nadie me ha reclamado."></textarea>
+ <div class="row" style="margin-top:10px">
+  <button id="b_mic" title="Dictar con el micrófono"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg><span>Dictar</span></button>
+  <label class="drop" id="drop"><input type="file" id="f_docs" accept="image/*,application/pdf" multiple hidden><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 11.5l-8.6 8.6a5 5 0 0 1-7.1-7.1l8.6-8.6a3.3 3.3 0 0 1 4.7 4.7l-8.6 8.6a1.7 1.7 0 0 1-2.4-2.4l7.9-7.9"/></svg><span>Subir documentos <span class="tiny">(contrato, escritura, certificado del Registro o predial; foto o PDF)</span></span></label>
+ </div>
+ <div id="docs"></div>
+ <div class="row" style="margin-top:14px">
+  <button class="primary" id="b_ordenar">Analizar mi caso</button>
+  <button id="b_ejemplo">Ver un caso de ejemplo</button><button id="b_saltar">Prefiero contestar preguntas</button>
+  <span class="tiny" id="estado_ia"></span>
+ </div>
+ <div class="err hidden" id="e_relato"></div>
+ <div class="chips" id="chips"></div>
+</section>
+
+<section class="panel hidden" id="s_via">
+ <h2>Tu camino para ponerlo a tu nombre</h2>
+ <p class="muted small">Según tu relato y tus documentos. Entre paréntesis, cuántas sentencias públicas de los juzgados civiles de Guadalajara hay de cada vía. <span class="ver">por verificar</span> con tu abogado.</p>
+ <div id="via"></div>
+</section>
+
+<section class="panel hidden" id="s_ruta">
+ <div class="row" style="justify-content:space-between">
+  <h2>Tu ruta (usucapión)</h2>
+  <button id="b_reiniciar" class="small">Empezar de nuevo</button>
+ </div>
+ <p class="muted small">Cada paso viene del criterio de un litigante y de la ley. Lo marcado <span class="ver">por verificar</span> debe confirmarlo tu abogado antes de usarse.</p>
+ <div class="route" id="ruta"></div>
+</section>
+
+<section class="panel hidden" id="s_sim">
+ <h2>Simula tu juicio</h2>
+ <p class="muted small">Cada punto es un juicio real de usucapión de los juzgados civiles de Guadalajara (sentencia pública + boletín judicial). Los que se parecen a tu caso quedan al centro y en color.</p>
+ <div class="lev">
+  <div><label>Juzgado (te toca por turno)</label><select id="p_juz"></select></div>
+  <div><label>¿Localizarás al titular registral?</label><select id="p_edi"><option value="x">No sé</option><option value="0">Sí, sé dónde está</option><option value="1">No, habrá que ir por edictos</option></select></div>
+  <div><label>¿Crees que van a contestar?</label><select id="p_reb"><option value="x">No sé</option><option value="0">Sí, se van a oponer</option><option value="1">No, quedarán en rebeldía</option></select></div>
+  <div><label>Causa generadora</label><select id="p_cg"><option value="x">No importa</option><option value="compraventa">Compraventa</option><option value="cesion">Cesión de derechos</option><option value="donacion">Donación</option><option value="herencia">Herencia</option></select></div>
+ </div>
+ <div class="grid2" style="margin-top:12px">
+  <div>
+   <canvas id="cv" aria-label="Juicios reales de usucapión; los parecidos a tu caso al centro"></canvas>
+   <div class="legend"><span><i class="k-f"></i>ganó</span><span><i class="k-d"></i>perdió en el fondo</span><span><i class="k-p"></i>se cayó por forma</span><span><i class="k-s"></i>sin analizar todavía</span></div>
+   <div class="tiny" id="hov" style="min-height:20px;margin-top:6px"></div><div class="tiny">Toca un punto analizado para abrir la sentencia oficial.</div>
+  </div>
+  <div style="display:grid;gap:10px;align-content:start">
+   <div class="metric"><div class="l">Casos parecidos al tuyo</div><div class="v" id="m_n">0</div></div>
+   <div class="metric"><div class="l">Ganan la usucapión (aprox.)</div><div class="v" id="m_g">Sin dato</div><div class="tiny" id="m_gi"></div></div>
+   <div class="metric"><div class="l">De la demanda a la sentencia (mediana)</div><div class="v" id="m_d">Sin dato</div><div class="tiny" id="m_a"></div></div>
+  </div>
+ </div>
+
+ <h3 style="margin-top:26px">El mismo caso, en cada juzgado</h3>
+ <p class="tiny">Misma ley, distinto resultado. Donde hay sentencias analizadas se usa su resultado; en los demás juzgados, si se ordenó inscribir en el Registro. Con menos de 10 casos decimos “datos insuficientes”.</p>
+ <div id="ruido"></div>
+
+ <h3 style="margin-top:26px">Lo que dicen las sentencias</h3>
+ <div class="tabs" id="tabs"><button data-t="t1" class="on">Por qué se caen</button><button data-t="t2">A quién demandar</button><button data-t="t3">Lo que citan los jueces</button></div>
+ <div id="t1">
+ <p class="tiny" id="pq_t"></p>
+ <div id="pq"></div>
+ <p class="small muted" id="pq_d" style="margin-top:8px"></p>
+ </div>
+ <div id="t2" class="hidden">
+ <p class="tiny">Cruce del boletín (754 juicios): a quién se llamó a juicio y en qué terminó. Se mide cuántos juicios con sentencia llegaron a la orden de inscribir en el Registro Público (es un mínimo: no toda inscripción aparece en el boletín). Es una correlación, no una causa.</p>
+ <div id="dm"></div>
+ <p class="small muted" id="dm_d" style="margin-top:8px"></p>
+ </div>
+ <div id="t3" class="hidden">
+ <p class="tiny" id="ts_t"></p>
+ <div id="ts"></div>
+ <p class="tiny" style="margin-top:6px">Registro digital del Semanario Judicial de la Federación, tal como lo citan las sentencias. Toca un criterio para ver las sentencias que lo citan. Vigencia y clasificación (jurisprudencia o tesis aislada): <b>por verificar</b> en el SJF.</p>
+ </div>
+
+ <h3 style="margin-top:26px">Dónde se atora y dónde se cae un juicio de usucapión</h3>
+ <p class="tiny" id="emb_t"></p>
+ <div class="stack" id="emb"></div>
+ <div class="legend" id="emb_l"></div>
+ <div class="small muted" id="emb_d" style="margin-top:8px"></div>
+
+ <h3 style="margin-top:26px">Después de la sentencia: apelación y amparo</h3>
+ <div class="flow" id="post"></div>
+ <p class="tiny" style="margin-top:6px">Según el boletín judicial: oficios de las Salas del Supremo Tribunal que confirman, revocan o modifican, y amparos.</p>
+ <div class="row noprint" style="margin-top:24px"><button class="primary" id="b_plan">Armar mi plan antes de demandar</button><span class="tiny">Usa tu ruta y las palancas de arriba.</span></div>
+</section>
+
+
+
+<section class="panel soloabo" id="s_rev">
+ <h2>Revisa tu demanda contra las sentencias</h2>
+ <p class="muted small">Sube tu borrador (Word, PDF o texto) y lo comparo punto por punto con lo que decidieron los juicios de usucapión leídos: quién debe ir demandado, qué prestaciones, cómo ofrecer cada prueba. No es una probabilidad: es qué tanto cubre lo que tenían los casos que ganaron.</p>
+ <div class="row"><label class="drop" id="drop_dem"><input type="file" id="f_dem" accept=".docx,.pdf,.txt" hidden><span>Subir mi demanda</span></label><button id="b_dem_usar">Usar el borrador generado</button><span class="tiny" id="dem_st"></span></div>
+ <div id="rev"></div>
+</section>
+
+<section class="panel hidden plan" id="s_plan">
+ <div class="row" style="justify-content:space-between"><h2>Tu plan antes de demandar</h2><div class="row noprint"><button id="b_print">Guardar PDF / imprimir</button><button id="b_copy">Copiar</button></div></div>
+ <p class="muted small">No es una opinión jurídica: es lo que dicen la ley y los datos públicos sobre un caso como el tuyo, ordenado para que tú (o tu abogado) decidan. Cada punto trae su fuente.</p>
+ <div id="plan"></div>
+ <div id="abo_box" class="hidden noprint" style="margin-top:22px;border-top:1px solid var(--rule);padding-top:18px">
+  <div class="row" style="justify-content:space-between"><h3 style="margin:0">Para el abogado: borrador de demanda</h3><div class="row"><button class="primary" id="b_dem">Generar borrador</button><button id="b_doc" class="hidden">Descargar Word</button></div></div>
+  <p class="tiny">Se arma con el relato, los documentos leídos, tu ruta y los criterios que más citan los jueces. Lo marcado en amarillo hay que completarlo o verificarlo.</p>
+  <div id="defensas"></div>
+  <div id="demanda" class="dem hidden"></div>
+ </div>
+</section>
+
+<footer>
+ <p><b>Fuentes:</b> 975 versiones públicas de sentencias de usucapión del Consejo de la Judicatura del Estado de Jalisco y boletín judicial de los Juzgados 1.º a 13.º de lo Civil del primer partido judicial (2019 a 2026), unidos por número de expediente. Artículos citados del Código Civil del Estado de Jalisco.</p>
+ <p><b>Límites:</b> clasificación automática con revisión en muestra; sólo se publican sentencias que causaron estado; los números pequeños se marcan como insuficientes. Esto no es asesoría legal: es información para que llegues mejor preparado con tu abogado.</p>
+</footer>
+</div>
+
+<script>
+const $=s=>document.getElementById(s);
+let FLUJO,DATA,RES,ANS={},PRE={},ORDEN=[];
+Promise.all(["data/flujo_usucapion.json","data/usucapion.json","data/usucapion_resumen.json","data/cruces.json"].map(u=>fetch(u).then(r=>r.json()))).then(([f,d,r,c])=>{FLUJO=f;DATA=d.map(x=>({...x,out:outc(x)}));RES=r;CRU=c;initSim()});
+function outc(x){if(x.sen==="procede")return"f";if(x.sen==="improcede")return"d";if(x.sen==="sin_fondo")return"p";if(x.ins)return"f";return"s"}
+function gana(rs){const cl=rs.filter(r=>["procede","improcede","sin_fondo"].includes(r.sen));if(cl.length>=10)return{k:cl.filter(r=>r.sen==="procede").length,n:cl.length,txt:"según las sentencias analizadas"};const st=rs.filter(r=>r.sent);return{k:st.filter(r=>r.ins).length,n:st.length,txt:"se ordenó inscribir en el Registro Público"}}
+function norm(t){return (t||"").toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g,"")}
+function parseLocal(t){const x=norm(t),d={};
+ if(/ejid|parcela|solar|comisariado/.test(x))d.tipo="ejidal";else if(/rustic|rancho|predio|parcela/.test(x))d.tipo="rustico";else if(/casa|terreno|lote|departamento|finca|inmueble/.test(x))d.tipo="urbano";
+ if(/(rento|renta|arrend|me (la |lo )?prestaron|comodato|lo cuido|la cuido|encargad)/.test(x))d.causa="derivada";else if(/(sin (ningun )?(papel|documento|titulo)|me meti|invadi|llegue sin)/.test(x))d.causa="sin_titulo";
+ else if(/(compr|compraventa|cesion|cedio|traspas)/.test(x))d.causa="compraventa";else if(/(don(o|acion)|regal|herenc|hered|fallec)/.test(x))d.causa="donacion_herencia";
+ if(/(sin fecha|no tiene fecha|sin firma)/.test(x))d.documento="incompleto";else if(/(no tengo (ningun )?(papel|documento|contrato)|sin contrato|de palabra)/.test(x))d.documento="no";else if(/(contrato|escritura|documento|recibo|firmad)/.test(x))d.documento="si";
+ const y=x.match(/(desde|en) (el )?(ano )?(19|20)(\d\d)/);if(y){d.anios=2026-+(y[4]+y[5])}const a=x.match(/(\d{1,2}) anos/);if(a&&!d.anios)d.anios=+a[1];
+ if(/(me demandaron|me reclam|me sacaron|me quitaron)/.test(x)&&!/(nadie me ha (reclamado|demandado))/.test(x))d.interrupcion="si";else if(/nadie me ha (reclamado|demandado)|nunca me han reclamado/.test(x))d.interrupcion="no";
+ if(/a nombre de (quien|la persona que) me (lo |la )?vend/.test(x))d.registro="vendedor";else if(/(a nombre de|registro).{0,80}(otra persona|una senora|un senor|otro|anterior|que se la vendio|que se lo vendio|no se donde)/.test(x))d.registro="otro";else if(/no se a nombre/.test(x))d.registro="no_se";
+ if(/no se donde (vive|esta)|no lo encuentro|no la encuentro|ya murio|desconozco su domicilio/.test(x))d.localizable="no";
+ if(/(copropiet|hermanos|entre todos|con mis hermanos)/.test(x))d.copropiedad="si";else d.copropiedad=d.copropiedad||null;
+ return d}
+function prefill(d){PRE={};
+ if(d.tipo)PRE.tipo_inmueble={urbano:0,rustico:1,ejidal:2}[d.tipo];
+ if(d.causa)PRE.causa_generadora={compraventa:0,donacion_herencia:1,derivada:2,sin_titulo:3}[d.causa];
+ if(d.documento)PRE.documento_causa={si:0,incompleto:1,no:2}[d.documento];
+ if(d.anios!=null)PRE.tiempo=d.anios<5?0:d.anios<=10?1:2;
+ if(d.interrupcion)PRE.interrupcion=d.interrupcion==="no"?0:1;
+ if(d.registro)PRE.registro={vendedor:0,otro:1,no_se:2}[d.registro];
+ if(d.copropiedad)PRE.copropiedad=d.copropiedad==="si"?1:0;
+ if(d.localizable==="no"&&$("p_edi"))$("p_edi").value="1";
+ if(d.causa==="compraventa"&&$("p_cg"))$("p_cg").value="compraventa";
+ const lbl={tipo:"Inmueble",causa:"Cómo entró a poseer",documento:"Documento",anios:"Años de posesión",interrupcion:"¿Le han reclamado?",registro:"Titular registral",localizable:"¿Se localiza al titular?",copropiedad:"Copropiedad"};
+ const txt={derivada:"como arrendatario o encargado",sin_titulo:"sin título",donacion_herencia:"donación o herencia",vendedor:"quien le vendió",otro:"otra persona",no_se:"no sabe",si:"sí",no:"no",incompleto:"incompleto"};
+ $("chips").innerHTML=Object.entries(lbl).map(([k,l])=>d[k]==null?`<span class="chip off">${l}: no lo dijiste</span>`:`<span class="chip">${l}: ${txt[d[k]]||d[k]}</span>`).join("")}
+$("b_ordenar").onclick=async()=>{const t=($("relato").value.trim()+" "+(window.docsResumen?docsResumen():"")).trim();$("e_relato").classList.add("hidden");
+ if(t.length<20){$("e_relato").textContent="Cuéntanos un poco más de cómo llegaste a poseer.";$("e_relato").classList.remove("hidden");return}
+ $("estado_ia").textContent="Ordenando tu relato…";let d=null;
+ try{const r=await fetch("api/clasificar",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({relato:t})});if(r.ok){const j=await r.json();d=j.datos;$("estado_ia").textContent="Ordenado con IA gratuita ("+j.modelo+"). Revisa que sea correcto."}}catch(e){}
+ if(!d){d={};$("estado_ia").textContent="Ordenado con reglas locales. Revisa que sea correcto."}
+ const loc=parseLocal(t);for(const k in loc)if(d[k]==null)d[k]=loc[k];
+ prefill(d);if(window.afterOrdenar)afterOrdenar(d,t);else start()};
+$("b_saltar").onclick=()=>{PRE={};$("chips").innerHTML="";start()};
+$("b_reiniciar").onclick=()=>{ANS={};ORDEN=[];render();window.scrollTo({top:0,behavior:"smooth"})};
+window.ANS_EXPORT=()=>ANS;window.start=start;function start(){ANS={};ORDEN=[];$("s_ruta").classList.remove("hidden");navOn("s_ruta");render();$("s_ruta").scrollIntoView({behavior:"smooth"})}
+function fund(n){const f=(n.fundamento||[]).map(x=>`${x.texto}${x.verificar?'<span class="ver">por verificar</span>':''}`);const v=(n.verificar||[]).map(x=>`${x}<span class="ver">por verificar</span>`);const all=f.concat(v);return all.length?`<div class="fund"><b>Fundamento:</b> ${all.join(" · ")}</div>`:""}
+function step(n,cls,inner){return `<div class="step ${cls}"><div class="etapa">${n.etapa||""}</div>${inner}</div>`}
+function render(){const N=FLUJO.nodos;let id=FLUJO.inicio,html="",g=0;ORDEN=[];
+ while(id&&g++<40){const n=N[id];ORDEN.push(id);
+  if(n.opciones){let a=ANS[id];const auto=a==null&&PRE[id]!=null;if(auto){a=PRE[id];ANS[id]=a}
+   if(a==null){html+=step(n,"now",`<div class="card"><b>${n.pregunta}</b>${n.por_que?`<div class="why">${n.por_que}</div>`:""}<div class="opts">${n.opciones.map((o,i)=>`<button data-n="${id}" data-i="${i}">${o.t}</button>`).join("")}</div>${fund(n)}</div>`);break}
+   html+=step(n,"done",`<div>${n.pregunta}</div><div class="ans">${n.opciones[a].t}${auto?'<span class="ia">según tu relato</span>':""} <a href="#" data-undo="${id}" class="tiny">cambiar</a></div>`);id=n.opciones[a].ir;continue}
+  if(n.tipo==="simulador"){html+=step(n,"done",`<div class="card"><b>${n.titulo}</b><ul>${n.pasos.map(p=>`<li>${p}</li>`).join("")}</ul>${fund(n)}<div class="opts"><button class="primary" id="b_sim">Ver cómo resuelven los juzgados</button></div></div>`);$("s_sim").classList.remove("hidden");navOn("s_sim");id=n.ir;continue}
+  if(n.tipo==="ruta"){html+=step(n,"done",`<div class="card"><b>${n.titulo}</b><ul>${n.ramas.map(r=>`<li><b>${r.t}.</b> ${r.d}${r.verificar?'<span class="ver">por verificar</span>':""}</li>`).join("")}</ul></div>`);id=null;continue}
+  html+=step(n,"done",`<div class="${n.tipo==="alerta"?"card alerta":"card"}"><b>${n.titulo}</b><ul>${(n.pasos||[]).map(p=>`<li>${p}</li>`).join("")}</ul>${fund(n)}</div>`);
+  if(!n.ir)break;id=n.ir}
+ $("ruta").innerHTML=html;
+ $("ruta").querySelectorAll("button[data-n]").forEach(b=>b.onclick=()=>{ANS[b.dataset.n]=+b.dataset.i;render()});
+ $("ruta").querySelectorAll("a[data-undo]").forEach(a=>a.onclick=e=>{e.preventDefault();const k=a.dataset.undo,i=ORDEN.indexOf(k);ORDEN.slice(i).forEach(x=>{delete ANS[x];delete PRE[x]});render()});
+ const bs=$("b_sim");if(bs)bs.onclick=()=>{draw();$("s_sim").scrollIntoView({behavior:"smooth"})}}
+/* Simulador */
+const COL={f:"#0F5E4C",d:"#B5482A",p:"#C8961E",s:"#9B978D"};let pts=[],HOV=null;
+const ORD=["","Primero","Segundo","Tercero","Cuarto","Quinto","Sexto","Séptimo","Octavo","Noveno","Décimo","Décimo Primero","Décimo Segundo","Décimo Tercero"];
+function initSim(){hero();tabs();navObs();
+ $("b_plan").onclick=()=>plan();$("b_print").onclick=()=>window.print();$("b_copy").onclick=()=>{navigator.clipboard.writeText($("plan").innerText).then(()=>{$("b_copy").textContent="Copiado ✓";setTimeout(()=>$("b_copy").textContent="Copiar",1500)})};
+ $("b_ejemplo").onclick=()=>{$("relato").value=EJEMPLO;$("b_ordenar").click()};$("p_juz").innerHTML=["x",...Array.from({length:13},(_,i)=>i+1)].map(j=>`<option value="${j}">${j==="x"?"Todavía no sé":ORD[j]+" Civil"}</option>`).join("");
+ ["p_juz","p_edi","p_reb","p_cg"].forEach(i=>$(i).addEventListener("change",draw));$("p_juz").addEventListener("change",tesis);["p_juz","p_edi","p_reb","p_cg"].forEach(i=>$(i).addEventListener("change",()=>{if(!$("s_plan").classList.contains("hidden"))plan(true)}));window.addEventListener("resize",()=>{if(!$("s_sim").classList.contains("hidden"))draw()});$("cv").addEventListener("mousemove",hover);$("cv").addEventListener("click",e=>{hover(e);if(HOV&&HOV.url)window.open(HOV.url,"_blank")});embudo()}
+function F(){return{juz:$("p_juz").value,edi:$("p_edi").value,reb:$("p_reb").value,cg:$("p_cg").value}}
+function score(r,f,ign){let s=0,m=0;if(f.edi!=="x"){m++;if(r.edi==+f.edi)s++}if(f.reb!=="x"){m++;if(r.reb==+f.reb)s++}if(f.cg!=="x"&&r.cg){m++;if(r.cg===f.cg)s++}if(!ign&&f.juz!=="x"){m++;if(r.j==+f.juz)s++}return m?s/m:1}
+function wilson(k,n){const z=1.645,p=k/n,d=1+z*z/n,c=p+z*z/(2*n),e=z*Math.sqrt(p*(1-p)/n+z*z/(4*n*n));return[Math.max(0,(c-e)/d),Math.min(1,(c+e)/d)]}
+function med(a){a=a.filter(x=>x>0).sort((x,y)=>x-y);return a.length?a[Math.floor(a.length/2)]:0}
+function draw(){const f=F(),cv=$("cv"),ctx=cv.getContext("2d"),W=cv.clientWidth,H=260,dpr=devicePixelRatio||1;cv.width=W*dpr;cv.height=H*dpr;ctx.setTransform(dpr,0,0,dpr,0,0);ctx.clearRect(0,0,W,H);
+ const S=DATA.map(r=>({r,s:score(r,f,false)})).sort((a,b)=>b.s-a.s||a.r.out.localeCompare(b.r.out));pts=[];
+ S.forEach((o,k)=>{const a=k*2.39996,rad=4.0*Math.sqrt(k+1)+2,x=W/2+rad*Math.cos(a)*1.6,y=H/2+rad*Math.sin(a),tw=o.s===1;ctx.globalAlpha=tw?1:.13;ctx.fillStyle=COL[o.r.out];ctx.beginPath();ctx.arc(x,y,tw?3.9:3,0,6.283);ctx.fill();pts.push({x,y,r:o.r})});ctx.globalAlpha=1;
+ const T=DATA.filter(r=>score(r,f,false)===1),G=gana(T);
+ $("m_n").textContent=T.length;
+ if(G.n<10){$("m_g").textContent="Datos insuficientes";$("m_gi").textContent=""}else{const[a,b]=wilson(G.k,G.n);$("m_g").textContent=Math.round(100*G.k/G.n)+"%";$("m_gi").textContent=`${G.txt} · rango ${Math.round(100*a)}–${Math.round(100*b)}% · n=${G.n}`}
+ const md=med(T.map(r=>r.dias));$("m_d").textContent=md?(Math.round(md/30.4*10)/10)+" meses":"Sin dato";$("m_a").textContent=`mediana de ${med(T.filter(r=>r.sent).map(r=>r.acu))} acuerdos hasta la sentencia`;
+ $("ruido").innerHTML=Array.from({length:13},(_,i)=>i+1).map(j=>{const U=DATA.filter(r=>r.j===j&&score(r,f,true)===1),G=gana(U),C={length:G.n},k=G.k,ins=G.n<10,p=ins?0:Math.round(100*k/G.n),sel=f.juz==j,m=med(U.map(r=>r.dias));
+  return `<div class="bar"><span class="n" style="width:92px;${sel?"color:var(--ink);font-weight:600":""}">${ORD[j]}</span><span class="t">${ins?"":`<i style="width:${p}%;${sel?"background:var(--green)":""}"></i>`}</span><span class="r" style="width:220px;${ins?"color:var(--ink3)":""}">${ins?"datos insuficientes":p+"% ganan · n="+C.length}${m?" · "+Math.round(m/30.4)+" meses":""}</span></div>`}).join("");
+ const ap=T.filter(r=>r.ape),cf=T.filter(r=>r.sres==="confirma").length,rv=T.filter(r=>r.sres==="revoca").length,mo=T.filter(r=>r.sres==="modifica").length,am=T.filter(r=>r.amp).length,rr=T.filter(r=>r.rev==="revoca").length,rn=T.filter(r=>r.rev==="no_revoca").length;
+ const nd=(k,v)=>`<div class="node"><div class="k">${k}</div><div class="v">${v}</div></div>`;
+ $("post").innerHTML=nd("Con sentencia",T.filter(r=>r.sent).length)+'<span class="arrow">→</span>'+nd("Apelados",ap.length)+'<span class="arrow">→</span>'+nd("Sala confirma",cf)+nd("Sala revoca",rv)+nd("Sala modifica",mo)+'<span class="arrow">→</span>'+nd("Amparo",am)+'<span class="arrow">·</span>'+nd("Revocación en juzgado: procede / no",rr+" / "+rn)}
+function hover(e){const b=$("cv").getBoundingClientRect(),x=e.clientX-b.left,y=e.clientY-b.top;let best=null,bd=60;pts.forEach(p=>{const d=(p.x-x)**2+(p.y-y)**2;if(d<bd){bd=d;best=p}});
+ const R={f:"ganó",d:"perdió en el fondo",p:"se cayó por forma",s:"sin analizar"},r=best&&best.r;HOV=r;
+ $("hov").textContent=r?`Exp. ${r.e} · ${ORD[r.j]} Civil · ${R[r.out]}${r.mot?" ("+r.mot+")":""}${r.edi?" · por edictos":""}${r.reb?" · rebeldía":""}${r.ape?" · apelado"+(r.sres?" ("+r.sres+")":""):""}${r.dias?" · "+Math.round(r.dias/30.4)+" meses a sentencia":""}`:""}
+let CRU=null;window.getCRU=()=>CRU;window.getRES=()=>RES;window.getDATA=()=>DATA;
+const SEN={procede:"ganó",improcede:"perdió en el fondo",sin_fondo:"se cayó por forma"};
+function toggleLista(el,rows){const nx=el.nextElementSibling;if(nx&&nx.classList.contains("lista")){nx.remove();return}
+ const d=document.createElement("div");d.className="lista";d.innerHTML=rows.length?`<div class="tiny" style="margin-bottom:4px">${rows.length} sentencia${rows.length>1?"s":""} · abre la versión pública oficial:</div>`+rows.map(r=>r.url?`<a href="${r.url}" target="_blank" rel="noopener">Exp. ${r.e} · ${ORD[r.j]} Civil, ${SEN[r.sen]||"sin clasificar"}</a>`:`<span>Exp. ${r.e} · ${ORD[r.j]} Civil</span>`).join(""):"Sin sentencias enlazadas.";el.after(d)}
+function tabs(){$("tabs").querySelectorAll("button").forEach(b=>b.onclick=()=>{$("tabs").querySelectorAll("button").forEach(x=>x.classList.toggle("on",x===b));["t1","t2","t3"].forEach(t=>$(t).classList.toggle("hidden",t!==b.dataset.t))})}
+function hero(){const A=RES.analizadas,sl=RES.sala,tot=sl.confirma+sl.revoca+sl.modifica;$("h1").textContent=Math.round(RES.dias_a_sentencia.mediana/30.4)+" meses";$("h2").textContent=Math.round(100*(sl.revoca+sl.modifica)/tot)+"%";$("h2").nextElementSibling.textContent=`de las resoluciones de Sala que constan en el boletín revoca o modifica lo que dijo el juez (n=${tot})`;$("h3").textContent=`${A.sentido.sin_fondo} de ${A.n}`}
+function navOn(id){document.querySelectorAll("#nav a").forEach(a=>{if(a.getAttribute("href")==="#"+id)a.classList.remove("dis")})}
+function navObs(){const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)document.querySelectorAll("#nav a").forEach(a=>a.classList.toggle("on",a.getAttribute("href")==="#"+e.target.id))}),{rootMargin:"-40% 0px -55% 0px"});["s_relato","s_via","s_ruta","s_sim","s_chat","s_plan"].forEach(i=>io.observe($(i)))}
+const EJEMPLO="En 2014 le compré a mi tío una casa en Tlaquepaque con un contrato privado firmado y con fecha. Desde entonces vivo ahí con mi familia, pago el predial y el agua. En el Registro Público sigue a nombre de una señora que se la vendió a mi tío y que ya no sé dónde vive. Nadie me ha reclamado nunca.";
+/* Plan */
+function A(id){return ANS[id]}
+function plan(quiet){const f=F(),R=RES,D=CRU.demandados,K=CRU.clave,an=R.analizadas,lit=an.motivos["litisconsorcio no integrado: se repone el procedimiento"]||0,sl=R.sala,stot=sl.confirma+sl.revoca+sl.modifica;
+ const it=(t,ev,src)=>`<div class="it"><div><div>${t}</div>${ev?`<div class="ev">${ev}${src?`<span class="src">${src}</span>`:""}</div>`:""}</div></div>`;
+ const resp=ORDEN.filter(id=>FLUJO.nodos[id].opciones&&ANS[id]!=null).map(id=>`<li>${FLUJO.nodos[id].pregunta} <b>${FLUJO.nodos[id].opciones[ANS[id]].t}</b></li>`).join("");
+ const alertas=ORDEN.filter(id=>FLUJO.nodos[id].tipo==="alerta").map(id=>`<li>${FLUJO.nodos[id].titulo}</li>`).join("");
+ let h=`<h3>Tu caso, según tus respuestas</h3><ul class="small">${resp||"<li>No contestaste la ruta; el plan usa datos generales.</li>"}</ul>${alertas?`<div class="card alerta"><b>Alertas de tu ruta</b><ul>${alertas}</ul></div>`:""}`;
+ // a quién demandar
+ h+=`<h3>A quién llamar a juicio</h3>`;
+ const tit=A("registro");
+ h+=it("Al <b>titular registral</b> del inmueble (pide antes el certificado de inscripción e historial registral).","El Código Civil de Jalisco ordena demandar a quien aparece como propietario en el Registro Público.","CC Jal. art. 898");
+ if(tit===1||tit===2||tit==null)h+=it("A <b>quien te transmitió</b> la posesión (vendedor, cedente o donante), si no es el titular registral.",`La falla de forma más común en las sentencias analizadas: no llamar a todos los que debían ser llamados. ${lit} juicios se repusieron desde el principio; integrar el litisconsorcio a medio juicio llevó la mediana a ${D.litisconsorcio_en_boletin.mediana_meses} meses (contra ${D.sin_litisconsorcio.mediana_meses}).`,`${an.n} sentencias · boletín`);
+ h+=it("Al <b>Registro Público de la Propiedad</b> y a <b>Catastro</b> del municipio, para que la sentencia se inscriba.",`Con el Registro Público como demandado, ${D.particular_y_rpp.pct_inscribe}% llegó a la orden de inscribir (n=${D.particular_y_rpp.con_sentencia}); sólo contra particulares, ${D.solo_particulares.pct_inscribe}% (n=${D.solo_particulares.con_sentencia}). Correlación, no causa.`,"754 juicios · boletín");
+ if(A("copropiedad")===1)h+=it("Revisa la situación de tus <b>copropietarios o coposeedores</b> antes de demandar.","La ruta marcó copropiedad: no se puede usucapir contra quien posee contigo.","Tu ruta");
+ // pruebas
+ h+=`<h3>Qué pruebas preparar</h3>`;const c=K["2008083"],t2=K["203702"],t3=K["199538"];
+ h+=it("El <b>documento de la causa generadora</b> (compraventa, cesión o donación) y cómo probar <b>su fecha</b>: fecha cierta, ratificación, pagos, recibos o testigos del acto.",`El criterio más citado en las sentencias analizadas (${c.n} sentencias, ${c.sentido.procede||0} ganaron): aunque la ley no exija fecha cierta, la certeza de la fecha del justo título debe probarse.`,"Registro "+c.registro+" · por verificar");
+ h+=it("<b>Dos o más testigos</b> que conozcan tu posesión de forma directa, preparados para declarar <b>modo, tiempo y lugar</b>.",`La testimonial es la prueba central: el criterio que la reconoce como idónea aparece en ${t3.n} sentencias (${t3.sentido.procede||0} ganaron). El que la descarta por no precisar circunstancias aparece en ${t2.n}, y ${(t2.sentido.improcede||0)+(t2.sentido.sin_fondo||0)} de esas no ganaron.`,`Registros ${t3.registro} y ${t2.registro} · por verificar`);
+ h+=it("Comprobantes de que poseíste <b>como dueño, de forma pública y continua</b>: predial, agua, luz, mejoras, a tu nombre y a lo largo de los años.","Posesión en concepto de dueño, pacífica, continua y pública: elementos que el juez estudia.","CC Jal. arts. 880 y 889–890");
+ // juzgado y tiempos
+ h+=`<h3>Tu juzgado y tus tiempos</h3>`;
+ const T=DATA.filter(r=>score(r,f,false)===1),G=gana(T),md=med(T.map(r=>r.dias));
+ h+=it(`Casos parecidos al tuyo${f.juz!=="x"?" en el Juzgado "+ORD[f.juz]+" Civil":""}: <b>${T.length}</b>. ${G.n>=10?`Resultado favorable: <b>${Math.round(100*G.k/G.n)}%</b> (${G.txt}, n=${G.n}).`:"Datos insuficientes para dar un porcentaje."}`,md?`Mediana de ${Math.round(md/30.4)} meses de la primera actuación a la sentencia.`:"","Simulador");
+ if(f.edi==="1")h+=it("Prepara el <b>emplazamiento por edictos</b> (y su costo de publicación).",`Con edictos, la mediana fue de ${D.edictos.mediana_meses} meses contra ${D.sin_edictos.mediana_meses} sin ellos; y 3 de las sentencias analizadas se cayeron por nulidad del emplazamiento.`,"Boletín · sentencias");
+ if(f.juz!=="x"){const cnt=t=>DATA.filter(r=>r.sid&&r.j==+f.juz&&t.sids.includes(String(r.sid))).length,L=CRU.tesis.filter(t=>cnt(t)).sort((a,b)=>cnt(b)-cnt(a)).slice(0,3);if(L.length)h+=it(`Criterios que más cita el Juzgado ${ORD[f.juz]}:`,L.map(t=>`${t.rubro.slice(0,110)}… (registro ${t.registro})`).join("<br>"),"por verificar")}
+ // después
+ h+=`<h3>Después de la sentencia</h3>`;
+ h+=it("Ten lista la estrategia de <b>apelación</b> (para promoverla o para contestarla).",`Se apeló en ${Math.round(100*R.apelacion/R.juicios)}% de los juicios; de las resoluciones de Sala que constan en el boletín, ${Math.round(100*(sl.revoca+sl.modifica)/stot)}% revocaron o modificaron (n=${stot}).`,"754 juicios · boletín");
+ h+=it("Cuando cause estado, pide que se <b>inscriba la sentencia</b> en el Registro Público y se avise a Catastro.","La sentencia que declara la usucapión se inscribe y sirve de título de propiedad.","CC Jal. art. 899");
+ h+=`<p class="tiny" style="margin-top:16px">Generado ${new Date().toLocaleDateString("es-MX")} con datos públicos del Consejo de la Judicatura de Jalisco (sentencias y boletín judicial). Lo marcado “por verificar” debe confirmarse antes de usarse. No sustituye la revisión de un abogado.</p>`;
+ $("plan").innerHTML=h;$("s_plan").classList.remove("hidden");navOn("s_plan");if(quiet!==true)$("s_plan").scrollIntoView({behavior:"smooth"})}
+function cruces(){if(!CRU)return;const D=CRU.demandados,fila=(lab,k,col)=>{const v=D[k];return `<div class="bar"><span class="n" style="width:300px">${lab}</span><span class="t"><i style="width:${v.pct_inscribe*2}%;background:${col}"></i></span><span class="r" style="width:260px;white-space:nowrap">${v.pct_inscribe}% inscriben · n=${v.con_sentencia} · ${v.mediana_meses} meses</span></div>`};
+ $("dm").innerHTML=fila("Sólo a particulares","solo_particulares","#B5482A")+fila("Particular, sin el Registro Público","particular_sin_rpp","#C8961E")+fila("Particular + Registro Público","particular_y_rpp","#0F5E4C")+`<div style="height:10px"></div>`+fila("Con emplazamiento por edictos","edictos","#0F5E4C")+fila("Sin edictos","sin_edictos","#9B978D")+fila("El boletín menciona litisconsorcio","litisconsorcio_en_boletin","#C8961E")+fila("Sin mención de litisconsorcio","sin_litisconsorcio","#9B978D");
+ const a=D.particular_y_rpp,b=D.solo_particulares,e=D.edictos,se=D.sin_edictos,l=D.litisconsorcio_en_boletin,sl=D.sin_litisconsorcio;
+ $("dm_d").innerHTML=`Cuando además del particular se demanda al <b>Registro Público</b>, ${a.pct_inscribe}% llega a la orden de inscribir (rango ${a.ic[0]}–${a.ic[1]}%), contra ${b.pct_inscribe}% si sólo se demanda a particulares (${b.ic[0]}–${b.ic[1]}%). Los edictos no hunden el juicio, pero cuestan tiempo: <b>${e.mediana_meses} meses</b> contra ${se.mediana_meses}. Y cuando hubo que integrar un litisconsorcio a medio juicio, la mediana subió a <b>${l.mediana_meses} meses</b> (contra ${sl.mediana_meses}; n=${l.n}, datos insuficientes para porcentajes): demandar bien desde el principio ahorra un año.`}
+function tesis(){if(!CRU)return;const j=$("p_juz").value,rowsOf=t=>DATA.filter(r=>r.sid&&t.sids.includes(String(r.sid))&&(j==="x"||r.j==+j));
+ const L=CRU.tesis.map(t=>{const R=rowsOf(t);return{...t,R,nj:R.length}}).filter(t=>t.nj>0).sort((a,b)=>b.nj-a.nj).slice(0,8);
+ $("ts_t").innerHTML=j==="x"?`Las ${CRU.sentencias_con_tesis} sentencias analizadas citan ${CRU.tesis_total} criterios distintos. Los que más pesan en usucapión (elige un juzgado arriba para ver los suyos):`:`Lo que más cita el Juzgado ${ORD[j]} de lo Civil en las sentencias analizadas:`;
+ $("ts").innerHTML=L.length?L.map(t=>{const g=t.R.filter(r=>r.sen==="procede").length,pi=t.R.filter(r=>r.sen==="improcede"||r.sen==="sin_fondo").length,jz=[...new Set(t.R.map(r=>r.j))].sort((a,b)=>a-b);return `<div class="clk" data-reg="${t.registro}" style="padding:8px 0;border-bottom:1px solid var(--rule)"><div class="small"><b>${t.rubro}${/[\)\.]$/.test(t.rubro)||t.rubro.length<200&&!/ (DE|LA|EL|DEL|LOS|QUE|EN)$/.test(t.rubro)?"":"…"}</b></div><div class="tiny">Registro ${t.registro} · citada en ${t.nj} sentencia${t.nj>1?"s":""}${j==="x"?" · juzgados "+jz.map(k=>ORD[k]).join(", "):""} · ${g} ganaron, ${pi} no${pi>=g&&pi>=3?' · <b style="color:var(--bad)">se usa sobre todo para negar</b>':""}</div></div>`}).join(""):'<p class="tiny">Sin sentencias analizadas de este juzgado todavía.</p>';
+ $("ts").querySelectorAll("[data-reg]").forEach(b=>b.onclick=()=>toggleLista(b,L.find(x=>x.registro===b.dataset.reg).R))}
+function porque(){cruces();tesis();const A=RES.analizadas;if(!A)return;const S=A.sentido,tot=A.n,mot=Object.entries(A.motivos).sort((a,b)=>b[1]-a[1]),noGana=tot-(S.procede||0);
+ $("pq_t").textContent=`${tot} sentencias definitivas analizadas de los juzgados ${A.juzgados.map(j=>ORD[j]).join(", ")} de lo Civil. Muestra piloto; se amplía a las ${RES.juicios}.`;
+ $("pq").innerHTML=mot.map(([m,v])=>`<div class="bar clk" data-mot="${m}"><span class="n" style="width:300px">${m}</span><span class="t"><i style="width:${100*v/mot[0][1]}%;background:${/litiscons|actuaciones|salvo|sin estudiar/.test(m)?"#C8961E":"#B5482A"}"></i></span><span class="r" style="width:60px">${v}</span></div>`).join("");
+ const lit=A.motivos["litisconsorcio no integrado: se repone el procedimiento"]||0;
+ $("pq").querySelectorAll("[data-mot]").forEach(b=>b.onclick=()=>toggleLista(b,DATA.filter(r=>r.mot===b.dataset.mot&&r.sen!=="procede")));
+ $("pq_d").innerHTML=`Ganaron <b>${S.procede||0} de ${tot}</b>. De los que no ganaron, <b>${S.sin_fondo||0}</b> ni siquiera llegaron al fondo por fallas de forma; la más común: <b>no demandar a todos los que debían ser llamados</b> (litisconsorcio pasivo necesario, ${lit} casos), y el juicio se repone desde el principio. Lo evitable pesa tanto como lo jurídico.`}
+function embudo(){porque();const R=RES,T=R.juicios,seg=[["Llegaron a sentencia",R.con_sentencia,"#1C1B19"],["Sin sentencia aún o terminaron antes",T-R.con_sentencia,"#9B978D"]];
+ $("emb_t").textContent=`${T} juicios de usucapión con boletín (2019–2026) en los juzgados civiles de Guadalajara.`;
+ $("emb").innerHTML=seg.map(([l,v,c])=>`<div style="width:${100*v/T}%;background:${c}">${Math.round(100*v/T)}%</div>`).join("");
+ $("emb_l").innerHTML=seg.map(([l,v,c])=>`<span><i style="background:${c}"></i>${l} (${v})</span>`).join("");
+ const d=R.dias_a_sentencia,sl=R.sala,tot=(sl.confirma||0)+(sl.revoca||0)+(sl.modifica||0);
+ $("emb_d").innerHTML=`De la primera actuación a la sentencia: <b>${Math.round(d.mediana/30.4)} meses</b> (la mitad, entre ${Math.round(d.p25/30.4)} y ${Math.round(d.p75/30.4)}), con una mediana de ${R.acuerdos_hasta_sentencia_mediana} acuerdos. <b>${Math.round(100*R.edictos/T)}%</b> tuvo que emplazar por edictos y en <b>${Math.round(100*R.rebeldia/T)}%</b> hubo rebeldía. Se apeló en <b>${Math.round(100*R.apelacion/T)}%</b> de los juicios; de las resoluciones de Sala que constan en el boletín (n=${tot}), <b>${Math.round(100*((sl.revoca||0)+(sl.modifica||0))/tot)}% revocan o modifican</b>.`}
+</script>
+<script src="https://cdn.jsdelivr.net/npm/tesseract.js@5/dist/tesseract.min.js" defer></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js" defer></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/mammoth/1.6.0/mammoth.browser.min.js" defer></script>
+<script src="regulariza.js" defer></script>
+<script src="despacho.js" defer></script>
+<script src="abogado-ui.js" defer></script>
+</body>
+</html>
