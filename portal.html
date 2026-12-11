@@ -57,7 +57,7 @@ const esc=s=>String(s??"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&g
 const QUIEN={nos:"Nos toca a nosotros (tu abogado)",cli:"Te toca a ti",juz:"Le toca al juzgado",con:"Le toca a la otra parte"};
 const d=(location.hash.match(/d=([\w-]+)/)||[])[1];
 const err=t=>{$("e").textContent=t;$("e").classList.remove("hidden")};
-if(!d){$("f").querySelectorAll("input,button").forEach(x=>x.disabled=true);err("Esta liga está incompleta. Pídele a tu abogado que te la mande otra vez.")}
+if(!d){$("f").querySelectorAll("input,button").forEach(x=>x.disabled=true);err("Para entrar, abre la liga que te mandó tu abogado por WhatsApp; ahí escribes tu código.")}
 const unb=s=>Uint8Array.from(atob(s.replace(/-/g,"+").replace(/_/g,"/")+"===".slice((s.length+3)%4)),c=>c.charCodeAt(0));
 async function abre(codigo){
   const all=unb(d),salt=all.slice(0,16),iv=all.slice(16,28),ct=all.slice(28);

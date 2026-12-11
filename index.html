@@ -105,13 +105,19 @@ async function ocr(file,bar){let txt="";
   for(let p=1;p<=Math.min(3,pdf.numPages);p++){const pg=await pdf.getPage(p);let t=(await pg.getTextContent()).items.map(i=>i.str).join(" ");if(t.trim().length<80){const vp=pg.getViewport({scale:2}),c=document.createElement("canvas");c.width=vp.width;c.height=vp.height;await pg.render({canvasContext:c.getContext("2d"),viewport:vp}).promise;t=(await Tesseract.recognize(c,"spa",{logger:m=>m.status==="recognizing text"&&(bar.style.transform=`scaleX(${m.progress})`)})).data.text}txt+=t+"\n"}}
  else txt=(await Tesseract.recognize(file,"spa",{logger:m=>m.status==="recognizing text"&&(bar.style.transform=`scaleX(${m.progress})`)})).data.text;
  return txt.replace(/\s+/g," ").trim()}
-function pedirFoto(){return new Promise(res=>{pending={res:v=>res(null),text:false,file:true};$("file").onchange=async e=>{const f=e.target.files[0];e.target.value="";if(!f)return;pending=null;$("opts").innerHTML="";
+async function leerArchivo(f){
  const m=add(f.type.includes("pdf")?`📄 ${esc(f.name)}`.replace("📄 ",""):`<img src="${URL.createObjectURL(f)}" alt="">`,true,true);
  const st=add('Leyendo tu documento… <div class="prog"><i></i></div>',false,true);const bar=st.querySelector("i");
  let txt="";try{txt=await ocr(f,bar)}catch(err){}
  let d=local(txt);try{const r=await fetch("api/documento",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({texto:txt})});if(r.ok){const j=await r.json(),D=j.datos||{};d=Object.assign(d,{tipo:D.tipo||d.tipo,fecha:D.fecha||d.fecha,transmite:D.partes?.transmite||d.transmite,adquiere:D.partes?.adquiere||d.adquiere,inmueble:D.inmueble,superficie:D.superficie||d.superficie,folio:D.folio_registral,titular:D.titular_registral,firmas:D.firmas||d.firmas,fecha_cierta:D.fecha_cierta||d.fecha_cierta,fecha_cierta_por:D.fecha_cierta_por})}}catch(e){}
- st.remove();res({nombre:f.name,palabras:txt.split(" ").length,...d})};$("opts").innerHTML="";
- const b=document.createElement("button");b.textContent="Ahorita no la tengo";b.onclick=()=>{add("Ahorita no la tengo",true);$("opts").innerHTML="";pending=null;res(null)};$("opts").appendChild(b)})}
+ st.remove();return {nombre:f.name,palabras:txt.split(" ").length,...d}}
+let FOTO=null;
+$("file").onchange=async e=>{const f=e.target.files[0];e.target.value="";if(!f)return;
+ if(FOTO){const r=FOTO;FOTO=null;pending=null;$("opts").innerHTML="";r(await leerArchivo(f));return}
+ const d=await leerArchivo(f);d.rol="otro";d.estado="foto";F.docs.push(d);add(resumenDoc(d),false,true);
+ await bot(document.getElementById("b_wa")?"Lo agregué a tu ficha. Vuelve a tocar “Enviar a mi abogado” para que le llegue.":"Lo agregué a tu ficha. Sigamos.")};
+function pedirFoto(){return new Promise(res=>{FOTO=res;pending={res:v=>res(null),text:false,file:true};$("opts").innerHTML="";
+ const b=document.createElement("button");b.textContent="Ahorita no la tengo";b.onclick=()=>{add("Ahorita no la tengo",true);$("opts").innerHTML="";pending=null;FOTO=null;res(null)};$("opts").appendChild(b)})}
 /* preguntas basadas en el documento: reglas + IA si está disponible */
 async function repreguntas(d){const Q=[];
  if(d.transmite)Q.push({k:"mismo_vendedor",q:`Aquí dice que quien vende o cede es ${d.transmite}. ¿Es la misma persona que aparece como dueña en el Registro Público?`,o:["Sí","No, es otra persona","No sé"]});
@@ -182,11 +188,12 @@ async function cierre(){const [k,nom]=via();F.via=k;F.via_nombre=nom;F.fecha=new
  const F2=faltantes();
  card(`<h3>Camino probable: ${esc(nom)}</h3>${est}<h3 style="margin-top:10px">Lo que ya tienes</h3><ul>${F.docs.map(d=>`<li>${esc(d.tipo)} (${esc(d.estado)})</li>`).join("")||"<li>Aún no subiste documentos.</li>"}</ul><h3 style="margin-top:10px">Lo que nos falta conseguir</h3><ul>${F2.map(x=>`<li>${esc(x)}</li>`).join("")||"<li>Por ahora nada.</li>"}</ul><p style="font-size:12px;color:var(--ink3);margin:8px 0 0">Es una orientación con datos públicos, no una opinión legal: tu abogado la revisa y te da el plan.</p>
  <button class="send" id="b_wa">Enviar a mi abogado por WhatsApp</button><button class="send sec" id="b_cp">Copiar resumen</button>`);
- const link=location.origin+"/abogado#ficha="+codifica(F);
- const txt=`Hola, soy ${F.nombre}. Quiero regularizar mi inmueble.\nCamino probable: ${nom}.\nCausa: ${F.respuestas.causa}. Desde: ${F.respuestas.desde}. Registro: ${F.respuestas.registro}.\nDocumentos: ${F.docs.map(d=>d.tipo+" ("+d.estado+")").join(", ")||"ninguno aún"}.\nMi ficha completa: ${link}`;
- $("b_wa").onclick=()=>window.open(`https://wa.me/${ABOGADO_WA}?text=${encodeURIComponent(txt)}`,"_blank");
- $("b_cp").onclick=()=>navigator.clipboard.writeText(txt).then(()=>$("b_cp").textContent="Copiado");
- await bot("Tu abogado recibirá todo ordenado y te dirá el siguiente paso.")}
+ const mk=()=>{const link=location.origin+"/abogado#ficha="+codifica(F);
+ const txt=`Hola, soy ${F.nombre}. Quiero regularizar mi inmueble.\nCamino probable: ${nom}.\nCausa: ${F.respuestas.causa}. Desde: ${F.respuestas.desde}. Registro: ${F.respuestas.registro}.\nDocumentos: ${F.docs.map(d=>d.tipo+" ("+d.estado+")").join(", ")||"ninguno aún"}.\nMi ficha completa: ${link}`;return txt};
+ $("b_wa").onclick=()=>window.open(`https://wa.me/${ABOGADO_WA}?text=${encodeURIComponent(mk())}`,"_blank");
+ $("b_cp").onclick=()=>navigator.clipboard.writeText(mk()).then(()=>$("b_cp").textContent="Copiado");
+ await bot("Tu abogado recibirá todo ordenado y te dirá el siguiente paso.");
+ card(`<h3>¿Y después cómo veo mi caso?</h3><ul><li>Tu abogado revisa tu ficha y te contesta.</li><li>Si lleva tu asunto, te manda por WhatsApp una liga y un código de 6 dígitos.</li><li>Con eso ves en cualquier momento lo que se ha hecho, a quién le toca mover y la siguiente fecha.</li></ul><a class="send sec" href="/portal" style="display:block;text-align:center;text-decoration:none">Ya tengo mi liga y mi código</a>`)}
 function codifica(o){const b=new TextEncoder().encode(JSON.stringify(o));let s="";b.forEach(x=>s+=String.fromCharCode(x));return btoa(s).replace(/\+/g,"-").replace(/\//g,"_").replace(/=+$/,"")}
 function decodifica(x){const b=atob(x.replace(/-/g,"+").replace(/_/g,"/"));return JSON.parse(new TextDecoder().decode(Uint8Array.from(b,c=>c.charCodeAt(0))))}
 async function pedidos(){const q=new URLSearchParams(location.hash.slice(1));const G=decodifica(q.get("f")),L=JSON.parse(decodeURIComponent(q.get("pide")||"[]"));Object.assign(F,G);F.docs=F.docs||[];
