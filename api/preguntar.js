@@ -2,7 +2,7 @@
 // los fragmentos más relevantes y pide a una IA gratuita que conteste SÓLO con ellos, citando cada sentencia.
 // Sin llave o si la IA falla, devuelve los fragmentos tal cual (modo extractivo).
 import { createRequire } from "module";
-import { ia } from "./_ia.js";
+import { ia, ULTIMO } from "./_ia.js";
 const require = createRequire(import.meta.url);
 const CORPUS = require("./_corpus.json");
 const STOP = new Set("a al ante bajo con contra de del desde el en entre hacia hasta la las le les lo los mas me mi no nos o para pero por que se si sin sobre su sus te tu un una uno y ya es son fue ser esta este esto como cual cuando donde quien qué que hay tengo tiene puedo puede debo debe mis yo".split(" "));
@@ -37,6 +37,6 @@ export default async function handler(req, res) {
     { role: "system", content: "Eres un asistente de investigación jurídica. Contestas en español claro y breve (máximo 8 líneas) SÓLO con base en los fragmentos de sentencias (usucapión, proforma o sucesiones) de juzgados de Guadalajara, Jalisco, que se te dan. Cada afirmación lleva su cita entre corchetes, p. ej. [2]. Si los fragmentos no responden la pregunta, dilo así. No inventes artículos, tesis ni datos. No des opinión jurídica: describe lo que resolvieron los jueces." },
     { role: "user", content: `Pregunta: ${q}\n\nFragmentos:\n${ctx}` }
   ], { max: 700 });
-  return res.status(200).json({ respuesta: r?.text || null, modelo: r?.model || null, fragmentos: frag });
+  return res.status(200).json({ respuesta: r?.text || null, modelo: r?.model || null, fragmentos: frag, diag: r ? undefined : ULTIMO.errores });
 }
 export { buscar };

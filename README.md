@@ -8,6 +8,10 @@ Hecho en el Legal AI Hackathon de Lawgic (11 de diciembre de 2026).
 - Regularizar una casa por usucapión parece sencillo y no lo es: se pierde por la causa generadora, la buena fe, el tiempo, los testigos… y por errores de forma, como no demandar a todos los que debían ser llamados.
 - Nadie mide cómo resuelven los juzgados, cuánto tardan ni qué pasa en la apelación. La IA genérica responde cosas que no pasan en la práctica.
 
+## Dos caras
+- **Cliente (`/cliente`):** una conversación que filtra el caso. Pregunta lo que deciden los juicios según las sentencias, lee sus documentos con OCR y le repregunta con base en ellos ("aquí dice que te vendió X, ¿es quien aparece en el Registro?"). Le da el camino probable y un estimado de tiempo con datos reales, y envía la ficha al abogado por WhatsApp.
+- **Abogado (la liga de la ficha):** la ficha en bandeja de plata (documentos con su estado, respuestas, pendientes), **casos espejo** (uno que ganó y uno que perdió, con qué cuidar), **pedir documentos** al cliente por WhatsApp, el simulador, el plan, el borrador de demanda y **"Revisa tu demanda"**: sube tu Word o PDF y lo compara con 13 puntos que decidieron los juicios leídos.
+
 ## Lo nuevo: "Regulariza"
 - **Dictado por voz** (reconocimiento de voz del navegador) y **documentos con OCR en el navegador** (Tesseract.js / pdf.js): contrato, escritura, certificado del Registro. Extrae fechas, partes, superficie, folio y si hay fecha cierta.
 - **Tu camino:** proforma, usucapión, información de dominio, sucesión o vía agraria, con cuántas sentencias públicas hay de cada una.

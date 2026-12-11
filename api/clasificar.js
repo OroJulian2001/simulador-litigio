@@ -1,7 +1,7 @@
 // Función serverless (Vercel). Recibe el relato del usuario (usucapión) y devuelve las respuestas del árbol prellenadas.
 // La llave va en la variable de entorno OPENROUTER_API_KEY (nunca en el código).
 // Cascada de modelos gratuitos: si uno falla, intenta el siguiente (OPENROUTER_MODELS, separados por coma).
-const MODELOS = (process.env.OPENROUTER_MODELS || "meta/muse-ember-1.1:free,meta-llama/llama-3.3-70b-instruct:free,google/gemma-3-27b-it:free,mistralai/mistral-small-3.2-24b-instruct:free")
+const MODELOS = (process.env.OPENROUTER_MODELS || "google/gemma-4-31b-it:free,meta/muse-ember-1.1:free,nvidia/nemotron-3.5-super-vl:free,google/gemma-4-26b-a4b-it:free,nvidia/nemotron-3.5-lightning:free")
   .split(",").map(s => s.trim()).filter(Boolean);
 const INSTRUCCION = `Eres un asistente que ORDENA el relato de una persona que quiere regularizar un inmueble por usucapión en Jalisco, México.
 No das opinión jurídica. Solo extraes datos del relato. Si un dato no está en el relato, pon null.

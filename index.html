@@ -140,6 +140,8 @@ body.cli .soloabo{display:none!important}
 .askbar:focus-within{border-color:var(--accent)}
 .askbar input{flex:1;border:0;background:transparent;outline:none;padding:8px 0}
 .askbar button{border-radius:999px}
+.tb{width:100%;border-collapse:collapse;font-size:14px}.tb th,.tb td{border-bottom:1px solid var(--rule);padding:8px;text-align:left;vertical-align:top}.tb th{font-weight:500;color:var(--ink2)}
+.it2{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:10px 0;border-bottom:1px solid var(--rule)}.it2 button{flex:0 0 auto;font-size:13px;padding:6px 12px}
 @media(max-width:780px){.grid2{grid-template-columns:1fr}h1{font-size:34px}}
 @media(max-width:700px){.hero{grid-template-columns:1fr}.panel{padding:20px 16px}.bar .n{width:120px!important}.bar .r{width:auto!important;white-space:normal!important}}
 @media (prefers-reduced-motion: reduce){*,*:before,*:after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
@@ -260,6 +262,13 @@ body.cli .soloabo{display:none!important}
 </section>
 
 
+
+<section class="panel soloabo" id="s_rev">
+ <h2>Revisa tu demanda contra las sentencias</h2>
+ <p class="muted small">Sube tu borrador (Word, PDF o texto) y lo comparo punto por punto con lo que decidieron los juicios de usucapión leídos: quién debe ir demandado, qué prestaciones, cómo ofrecer cada prueba. No es una probabilidad: es qué tanto cubre lo que tenían los casos que ganaron.</p>
+ <div class="row"><label class="drop" id="drop_dem"><input type="file" id="f_dem" accept=".docx,.pdf,.txt" hidden><span>Subir mi demanda</span></label><button id="b_dem_usar">Usar el borrador generado</button><span class="tiny" id="dem_st"></span></div>
+ <div id="rev"></div>
+</section>
 
 <section class="panel hidden plan" id="s_plan">
  <div class="row" style="justify-content:space-between"><h2>Tu plan antes de demandar</h2><div class="row noprint"><button id="b_print">Guardar PDF / imprimir</button><button id="b_copy">Copiar</button></div></div>
@@ -425,6 +434,7 @@ function embudo(){porque();const R=RES,T=R.juicios,seg=[["Llegaron a sentencia",
 </script>
 <script src="https://cdn.jsdelivr.net/npm/tesseract.js@5/dist/tesseract.min.js" defer></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js" defer></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/mammoth/1.6.0/mammoth.browser.min.js" defer></script>
 <script src="regulariza.js" defer></script>
 </body>
 </html>
