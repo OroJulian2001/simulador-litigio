@@ -164,7 +164,7 @@ let F;try{const b=atob(m[1].replace(/-/g,"+").replace(/_/g,"/"));F=JSON.parse(ne
 try{const B=JSON.parse(localStorage.getItem("bandeja")||"[]");if(!B.find(x=>x.h===m[1]))B.unshift({h:m[1],nombre:F.nombre,fecha:F.fecha,via:F.via_nombre,docs:(F.docs||[]).length});localStorage.setItem("bandeja",JSON.stringify(B.slice(0,30)))}catch(e){}
 const R=F.respuestas||{};
 const LBL={tipo:"Inmueble",causa:"Cómo lo adquirió",doc_causa:"Documento de la causa",desde:"Posee desde",registro:"Registro Público",vendedor:"Vendedor",localizable:"Titular localizable",reclamo:"Reclamos o demandas",servicios:"Predial, agua o luz",testigos:"Testigos",certificado:"Certificado registral"};
-const filas=Object.entries(R).map(([k,v])=>k.startsWith("doc_")&&k!=="doc_causa"?`<tr><td>Sobre su documento</td><td>${esc(v)}</td></tr>`:`<tr><td>${esc(LBL[k]||k)}</td><td>${esc(v)}</td></tr>`).join("");
+const filas=Object.entries(R).filter(([k])=>!["tipo","causa","doc_causa"].includes(k)).map(([k,v])=>k.startsWith("doc_")&&k!=="doc_causa"?`<tr><td>Sobre su documento</td><td>${esc(v)}</td></tr>`:`<tr><td>${esc(LBL[k]||k)}</td><td>${esc(v)}</td></tr>`).join("");
 const docs=(F.docs||[]).map(d=>`<tr><td><b>${esc(d.tipo)}</b></td><td>${esc(d.estado)}</td><td>${[d.fecha&&"Fecha "+d.fecha,d.transmite&&"Transmite "+d.transmite,d.adquiere&&"Adquiere "+d.adquiere,d.titular&&"Titular "+d.titular,d.superficie,d.folio&&"Folio "+d.folio].filter(Boolean).map(esc).join("; ")||"Sin datos legibles"}</td><td>${d.rol==="causa"&&d.fecha_cierta!=="sí"?'<span class="ver">sin fecha cierta visible</span>':""}${/copia|foto/.test(norm(d.estado))&&d.rol==="causa"?' <span class="ver">pedir original</span>':""}</td></tr>`).join("");
 const P=[],c=(F.docs||[]).find(d=>d.rol==="causa");
 if(/otra|no se/.test(norm(R.registro||""))||/no,/.test(norm(R.doc_mismo_vendedor||"")))P.push(["Demandar al titular registral y a quien le transmitió (litisconsorcio).","¿Qué pasa si no demando a quien me vendió?"]);
@@ -176,14 +176,14 @@ if(/vendio/.test(norm(R.registro||"")))P.push(["Revisar proforma: contrato, pago
 if(/hered|regal/.test(norm(R.causa||"")))P.push(["Revisar si procede sucesión antes de cualquier juicio.","Heredé la casa de mi papá, ¿qué sigue?"]);
 if(/sin papeles/.test(norm(R.causa||"")))P.push(["Posesión sin título: plazo de mala fe (10 años).","¿Cuándo la posesión no es en concepto de dueño?"]);
 const sec=document.createElement("section");sec.className="panel";sec.id="s_ficha";
-sec.innerHTML=`<div class="row" style="justify-content:space-between;align-items:flex-start"><div><h2>Ficha de ${esc(F.nombre||"cliente")}</h2><p class="tiny">Recibida por WhatsApp el ${esc(F.fecha||"")}. Lo dijo el cliente y lo leyó el OCR: corrobora antes de usar.</p></div><span class="tag">Camino probable: ${esc(F.via_nombre||"por definir")}</span></div>
+sec.innerHTML=`<div class="row" style="justify-content:space-between;align-items:flex-start"><div><h2>Ficha de ${esc(F.nombre||"cliente")}</h2><p class="tiny">Recibida el ${esc(F.fecha||"")}</p></div><span class="tag">Camino probable: ${esc(F.via_nombre||"por definir")}</span></div>
 <h3 style="margin-top:12px">Documentos</h3><table class="tb"><thead><tr><th>Documento</th><th>Lo tiene en</th><th>Lo que dice</th><th>Revisar</th></tr></thead><tbody>${docs||'<tr><td colspan="4">No subió documentos.</td></tr>'}</tbody></table>
 <h3 style="margin-top:16px">Sus respuestas</h3><table class="tb"><tbody>${filas}</tbody></table>
 ${F.relato?`<h3 style="margin-top:16px">En sus palabras</h3><p class="small">${esc(F.relato)}</p>`:""}${(F.notas||[]).length?`<p class="small"><b>Notas:</b> ${F.notas.map(esc).join(" ")}</p>`:""}
 <h3 style="margin-top:16px">Pendientes y lo que dicen las sentencias</h3><div>${P.map(([t,q])=>`<div class="it2"><span>${esc(t)}</span><button data-q="${esc(q)}">Ver sentencias</button></div>`).join("")}</div>
 <h3 style="margin-top:16px">Casos espejo</h3><div id="espejo" class="small muted">Buscando el caso más parecido entre las sentencias leídas…</div>
 <h3 style="margin-top:16px">Pedirle documentos al cliente</h3><div id="pide">${["Certificado de inscripción e historial registral","Original del contrato","Recibos de pago del precio","Recibos de predial y agua","Identificación oficial","Datos de 2 o 3 testigos"].map((x,i)=>`<label class="it2" style="justify-content:flex-start"><input type="checkbox" value="${esc(x)}" ${i<1&&!/aqui/.test(norm(R.certificado||""))?"checked":""}> ${esc(x)}</label>`).join("")}<div class="row" style="margin-top:8px"><input id="pide_otro" placeholder="Otro documento" style="flex:1;padding:8px 12px;border:1px solid var(--rule);border-radius:var(--r-2);background:var(--paper)"><button id="b_pide">Pedir por WhatsApp${F.tel?" al "+esc(F.tel):""}</button></div></div>
-<div class="row noprint" style="margin-top:16px"><button class="primary" id="b_fic">Analizar el caso con el simulador</button><span class="tiny">Llena tu caso, el camino y la ruta con estas respuestas.</span></div>`;
+<div class="row noprint" style="margin-top:16px"><button class="primary" id="b_fic">Analizar el caso con el simulador</button></div>`;
 const host=$("s_chat");host.parentNode.insertBefore(sec,host);
 (F.docs||[]).forEach(d=>window.REG_DOCS&&REG_DOCS.push({nombre:d.nombre,txt:"",datos:{tipo:d.tipo,fecha:d.fecha,partes:{transmite:d.transmite,adquiere:d.adquiere||F.nombre},titular_registral:d.titular,folio_registral:d.folio,superficie:d.superficie,inmueble:d.inmueble,fecha_cierta:d.fecha_cierta,fecha_cierta_por:d.fecha_cierta_por,firmas:d.firmas}}));
 const st=document.createElement("style");st.textContent=`.tb{width:100%;border-collapse:collapse;font-size:14px}.tb th,.tb td{border-bottom:1px solid var(--rule);padding:8px;text-align:left;vertical-align:top}.tb th{font-weight:500;color:var(--ink2)}.it2{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:8px 0;border-bottom:1px solid var(--rule)}.it2 button{flex:0 0 auto;font-size:13px;padding:6px 12px}`;document.head.appendChild(st);
@@ -202,15 +202,14 @@ function espejo(){const D=window.getDATA&&getDATA();if(!D){setTimeout(espejo,500
   let gan=null,per=null,html="";
   if(via==="pro"){const P=V.filter(x=>x.via==="pro");gan=P.find(x=>x.sen==="procede"&&/rebeld|titular|registr/i.test(x.razon))||P.find(x=>x.sen==="procede");per=P.find(x=>x.sen!=="procede");
    const li=x=>`<a href="${x.url}" target="_blank" rel="noopener">Exp. ${esc(x.e)}, ${esc(x.j)}</a>: ${esc(x.razon)}`;
-   html=`<div class="card"><b>Así se ganó uno igual.</b> ${li(gan)}</div><div class="card alerta"><b>Así se perdió uno parecido.</b> ${li(per)}</div><div class="card"><b>Cuida:</b><ol><li>Contrato con fecha y firmas.</li><li>Pago total del precio con recibos o transferencias.</li><li>Que quien vendió es el titular registral (certificado).</li><li>Demandar a todos los copropietarios o a la sucesión si falleció, y emplazar bien.</li></ol></div>`}
+   html=`<div class="card"><b>Así se ganó uno igual.</b> ${li(gan)}</div><div class="card"><b>Así se perdió uno parecido.</b> ${li(per)}</div>`}
   else{const edi=/no|fallec/.test(norm(R.localizable||""))?1:0,cg=/compr/.test(norm(R.causa||""))?"compraventa":null;
    const sc=x=>(x.edi==edi?1:0)+(cg&&x.cg===cg?1:0)+(x.reb?0.3:0);const A=D.filter(x=>["procede","improcede","sin_fondo"].includes(x.sen)&&x.url).sort((a,b)=>sc(b)-sc(a));
    gan=A.find(x=>x.sen==="procede");per=A.find(x=>x.sen!=="procede");
    const li=x=>`<a href="${x.url}" target="_blank" rel="noopener">Exp. ${esc(x.e)}, Juzgado ${ORDN[x.j]} de lo Civil</a>`;
    const C=[CUIDA[per&&per.mot]||"",CUIDA["litisconsorcio no integrado: se repone el procedimiento"],"Probar la certeza de la fecha del contrato (criterio más citado, registro 2008083).","Testigos que precisen modo, tiempo y lugar (en 6 sentencias que lo citan, 5 no ganaron).",edi?"Agotar la búsqueda del titular antes de pedir edictos.":"Emplazar en el domicilio correcto."].filter((x,i,a)=>x&&a.indexOf(x)===i).slice(0,4);
    html=`<div class="card"><b>Así se ganó uno igual.</b> ${li(gan)}: usucapión ${gan.cg?"por "+esc(gan.cg):""}${gan.edi?", con emplazamiento por edictos":""}${gan.reb?", demandado en rebeldía":""}; procedió${gan.dias?" en unos "+Math.round(gan.dias/30.4)+" meses":""}.</div>
-   <div class="card alerta"><b>Así se perdió uno parecido.</b> ${li(per)}: ${per.sen==="sin_fondo"?"se cayó por forma":"perdió en el fondo"}${per.mot?" ("+esc(per.mot)+")":""}.</div>
-   <div class="card"><b>Para lograr la sentencia favorable, cuida:</b><ol>${C.map(x=>`<li>${esc(x)}</li>`).join("")}</ol></div>`}
+   <div class="card"><b>Así se perdió uno parecido.</b> ${li(per)}: ${per.sen==="sin_fondo"?"se cayó por forma":"perdió en el fondo"}${per.mot?" ("+esc(per.mot)+")":""}.</div>`}
   $("espejo").innerHTML=html})}
 espejo();
 setTimeout(()=>sec.scrollIntoView({behavior:"smooth"}),400);
@@ -255,9 +254,9 @@ const EJ={nombre:"Mario Pérez Ruiz",tel:"3312345678",fecha:new Date().toISOStri
 const cod=o=>{const b=new TextEncoder().encode(JSON.stringify(o));let s="";b.forEach(x=>s+=String.fromCharCode(x));return btoa(s).replace(/\+/g,"-").replace(/\//g,"_").replace(/=+$/,"")};
 let B=[];try{B=JSON.parse(localStorage.getItem("bandeja")||"[]")}catch(e){}
 const sec=document.createElement("section");sec.className="panel";sec.id="s_bandeja";
-sec.innerHTML=`<div class="row" style="justify-content:space-between;align-items:flex-start"><div><h2>Bandeja de fichas</h2><p class="tiny">Cada cliente que termina la conversación en <a href="/">la página del cliente</a> te manda su ficha por WhatsApp; al abrirla queda aquí.</p></div><div class="row"></div></div>
+sec.innerHTML=`<div class="row" style="justify-content:space-between;align-items:flex-start"><h2>Bandeja de fichas</h2></div>
 <table class="tb" style="margin-top:8px"><thead><tr><th>Cliente</th><th>Recibida</th><th>Camino probable</th><th>Documentos</th><th></th></tr></thead><tbody>
-${B.map(x=>`<tr><td><b>${esc(x.nombre)}</b></td><td>${esc(x.fecha)}</td><td>${esc(x.via)}</td><td>${x.docs}</td><td><a href="#ficha=${x.h}" data-h="${x.h}">Abrir ficha</a></td></tr>`).join("")}
+${B.filter(x=>x.nombre!==EJ.nombre).map(x=>`<tr><td><b>${esc(x.nombre)}</b></td><td>${esc(x.fecha)}</td><td>${esc(x.via)}</td><td>${x.docs}</td><td><a href="#ficha=${x.h}" data-h="${x.h}">Abrir ficha</a></td></tr>`).join("")}
 <tr><td><b>${EJ.nombre}</b> <span class="ver">ejemplo</span></td><td>${EJ.fecha}</td><td>${EJ.via_nombre}</td><td>1</td><td><a href="#ficha=${cod(EJ)}" data-h="ej">Abrir ficha</a></td></tr></tbody></table>`;
 const host=$("s_chat");host.parentNode.insertBefore(sec,host);
 sec.querySelectorAll("a[data-h]").forEach(a=>a.setAttribute("href",location.pathname+a.getAttribute("href")));

@@ -4,21 +4,23 @@ if(!/abogado/.test(location.pathname))return;
 const $=id=>document.getElementById(id);
 const esc=s=>String(s??"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
 const ymd=x=>`${x.getFullYear()}-${String(x.getMonth()+1).padStart(2,"0")}-${String(x.getDate()).padStart(2,"0")}`;
+const fec=k=>{const [y,m,d]=k.split('-');return new Date(+y,m-1,+d).toLocaleDateString('es-MX',{day:'numeric',month:'short'})};
 const PEL={nos:"Nosotros",cli:"El cliente",juz:"El juzgado",con:"La contraparte"};
 
 const VISTAS=[
  {k:"hoy",t:"Hoy",ids:["s_hoy"]},
  {k:"bandeja",t:"Bandeja de fichas",ids:["s_bandeja"]},
- {k:"clientes",t:"Clientes e iguala",ids:["s_despacho"]},
- {k:"caso",t:"Analizar un caso",ids:["s_ficha","s_relato","s_via","s_ruta","s_sim","s_plan"]},
- {k:"preguntale",t:"Pregúntale a las sentencias",ids:["hero","s_chat"]},
+ {k:"clientes",t:"Clientes",ids:["s_despacho"]},
+ {k:"calendario",t:"Calendario",ids:["s_cal"]},
+ {k:"caso",t:"Analizar un caso",ids:["s_caso0","s_ficha","s_via","s_ruta","s_sim","s_plan"]},
+ {k:"preguntale",t:"Pregúntale a las sentencias",ids:["s_chat"]},
  {k:"escrito",t:"Revisar un escrito",ids:["s_rev"]}
 ];
 
 const st=document.createElement("style");
 st.textContent=`
 body.app .wrap{max-width:1280px;display:grid;grid-template-columns:220px minmax(0,1fr);gap:32px;align-items:start;padding-top:24px}
-body.app header,body.app #nav{display:none!important}
+body.app header,body.app #nav,body.app #hero,body.app #s_relato,body.app footer{display:none!important}
 body.app footer{grid-column:2}
 .side{position:sticky;top:24px;display:flex;flex-direction:column;gap:2px}
 .side .logo{margin:0 0 20px 12px}
@@ -28,6 +30,11 @@ body.app footer{grid-column:2}
 .side .n{font-size:12px;background:var(--accent);color:var(--accent-ink);border-radius:999px;padding:1px 8px;font-weight:500}
 .side .pie{margin:20px 12px 0;font-size:13px;color:var(--ink3)}
 .vista-off{display:none!important}
+body.app #s_via>p,body.app #s_ruta>p,body.app #s_sim>p.muted,body.app #b_reiniciar{display:none!important}
+body.app #s_via .via:not(.on){display:none}
+body.app #s_via .vias{grid-template-columns:minmax(0,1fr)!important}
+body.app #s_ruta .step.done:not(:has(.card)){display:none}
+body.app #s_sim p.tiny,body.app #s_sim .tiny:not(span){display:none}
 #s_hoy{background:none;border:0;padding:0}
 #s_hoy h1{font-size:34px;margin:2px 0 4px}
 .hoy-g{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:20px;margin-top:20px}
@@ -49,11 +56,14 @@ wrap.insertBefore(main,wrap.firstChild);wrap.insertBefore(side,main);
 
 const hoy=document.createElement("section");hoy.id="s_hoy";hoy.className="panel";
 main.insertBefore(hoy,main.firstChild);
+const c0=document.createElement("section");c0.id="s_caso0";c0.className="panel";
+c0.innerHTML=/ficha=/.test(location.hash)?"":'<h2>Analizar un caso</h2><p class="muted">Abre una ficha desde la bandeja para analizarla.</p>';
+if(/ficha=/.test(location.hash))c0.style.display="none";
+main.appendChild(c0);
 
 function nFichas(){try{return JSON.parse(localStorage.getItem("bandeja")||"[]").length+1}catch(e){return 1}}
 function menu(act){
-  side.innerHTML=`<div class="logo">Regulariza</div>`+VISTAS.map(v=>`<a href="#v=${v.k}" data-v="${v.k}" class="${v.k===act?"on":""}">${v.t}${v.k==="bandeja"?`<span class="n">${nFichas()}</span>`:""}</a>`).join("")+
-  `<div class="pie"><a href="/" target="_blank" rel="noopener" style="padding:0;display:inline">Ver lo que ve el cliente</a></div>`;
+  side.innerHTML=`<div class="logo">Regulariza</div>`+VISTAS.map(v=>`<a href="#v=${v.k}" data-v="${v.k}" class="${v.k===act?"on":""}">${v.t}${v.k==="bandeja"?`<span class="n">${nFichas()}</span>`:""}</a>`).join("");
   side.querySelectorAll("a[data-v]").forEach(a=>a.onclick=e=>{e.preventDefault();ver(a.dataset.v)});
 }
 
@@ -62,25 +72,22 @@ function pintaHoy(){
   const A=[...DB.asuntos].sort((x,y)=>(x.prox?.fecha||"9")<(y.prox?.fecha||"9")?-1:1);
   const mias=A.filter(x=>x.pelota==="nos").length;
   const hoyD=new Date();
-  const fichas=[...document.querySelectorAll("#s_bandeja tbody tr")].slice(0,3).map(tr=>({n:tr.cells[0].innerText.replace("ejemplo","").trim(),via:tr.cells[2].innerText,h:tr.querySelector("a")?.getAttribute("href")}));
+  const vistos=new Set();const fichas=[...document.querySelectorAll("#s_bandeja tbody tr")].map(tr=>({n:tr.cells[0].innerText.replace("ejemplo","").trim(),h:tr.querySelector("a")?.getAttribute("href")})).filter(f=>!vistos.has(f.n)&&vistos.add(f.n)).slice(0,3);
   const sem=[];for(let i=0;i<7;i++){const d=new Date();d.setDate(d.getDate()+i);const k=ymd(d);A.filter(x=>x.prox?.fecha===k).forEach(x=>sem.push({d,x}))}
   hoy.innerHTML=`
 <p class="tiny" style="margin:0">${hoyD.toLocaleDateString("es-MX",{weekday:"long",day:"numeric",month:"long"})}</p>
-<div class="row" style="justify-content:space-between;align-items:flex-end">
- <h1>Hoy tienes ${mias} ${mias===1?"pelota":"pelotas"} en tu cancha</h1>
- <div class="row small"><span><span class="bola nos"></span>Nosotros</span><span><span class="bola cli"></span>Cliente</span><span><span class="bola juz"></span>Juzgado</span><span><span class="bola con"></span>Contraparte</span></div>
-</div>
+<h1>Hoy tienes ${mias} ${mias===1?"pelota":"pelotas"} en tu cancha</h1>
 <div class="hoy-g">
  <div class="panel"><h3>Expedientes</h3>
-  <table class="tb"><thead><tr><th>Asunto</th><th>Le toca a</th><th>Lo que sigue</th></tr></thead><tbody>
-  ${A.map(x=>`<tr data-id="${x.id}" tabindex="0"><td><b>${esc(x.cliente)}</b><br><span class="tiny">${esc(x.asunto)} · ${esc(x.exp)}</span></td><td><span class="bola ${x.pelota}"></span>${PEL[x.pelota]}</td><td>${x.prox?.fecha?`${esc(x.prox.fecha)}<br><span class="tiny">${esc(x.prox.que)}</span>`:"—"}</td></tr>`).join("")}
+  <table class="tb"><thead><tr><th>Cliente</th><th>Pendiente</th></tr></thead><tbody>
+  ${A.map(x=>`<tr data-id="${x.id}" tabindex="0" title="Le toca a: ${PEL[x.pelota]}"><td><span class="bola ${x.pelota}"></span><b>${esc(x.cliente)}</b></td><td>${esc(x.prox?.que||"—")}${x.prox?.fecha?` <span class="tiny">${esc(fec(x.prox.fecha))}</span>`:""}</td></tr>`).join("")}
   </tbody></table>
  </div>
- <div class="panel"><h3>Bandeja de fichas nuevas</h3>
-  ${fichas.map(f=>`<div class="ficha-c"><b>${esc(f.n)}</b><div class="tiny">${esc(f.via)}</div><a href="${esc(f.h)}" class="tag" style="display:inline-block;margin-top:8px">Abrir ficha</a></div>`).join("")||"<p class='muted small'>Sin fichas nuevas.</p>"}
+ <div class="panel"><h3>Fichas nuevas</h3>
+  ${fichas.map(f=>`<div class="ficha-c"><b>${esc(f.n)}</b><div class="tiny">Revisar ficha y solicitar documentos</div><a href="${esc(f.h)}" class="tag" style="display:inline-block;margin-top:8px">Abrir ficha</a></div>`).join("")||"<p class='muted small'>Sin fichas nuevas.</p>"}
  </div>
  <div class="panel" style="grid-column:1/-1"><h3>Esta semana</h3>
-  <ul class="sem">${sem.map(s=>`<li><div class="dia">${s.d.toLocaleDateString("es-MX",{weekday:"short"})}<b>${s.d.getDate()}</b></div><div><span class="bola ${s.x.pelota}"></span><b>${esc(s.x.prox.que)}</b><div class="tiny">${esc(s.x.cliente)} · ${esc(s.x.asunto)}</div></div></li>`).join("")||"<li><div></div><div class='muted'>Nada agendado en los próximos 7 días.</div></li>"}</ul>
+  <ul class="sem">${sem.map(s=>`<li><div class="dia">${s.d.toLocaleDateString("es-MX",{weekday:"short"})}<b>${s.d.getDate()}</b></div><div><span class="bola ${s.x.pelota}"></span><b>${esc(s.x.prox.que)}</b><div class="tiny">${esc(s.x.cliente)}</div></div></li>`).join("")||"<li><div></div><div class='muted'>Nada agendado en los próximos 7 días.</div></li>"}</ul>
  </div>
 </div>`;
   hoy.querySelectorAll("tr[data-id]").forEach(tr=>{const go=()=>{window.DESPACHO&&window.DESPACHO.sel(tr.dataset.id);ver("clientes")};tr.onclick=go;tr.onkeydown=e=>{if(e.key==="Enter")go()}});
@@ -102,5 +109,7 @@ window.REG_VER=ver;
 /* la bandeja abre fichas en la misma página */
 window.addEventListener("hashchange",()=>{if(/ficha=/.test(location.hash))location.reload()});
 
+/* pasos genéricos de la ruta que no aportan al abogado */
+new MutationObserver(()=>document.querySelectorAll("#ruta .step").forEach(s=>{if(/^Judicial · trámite/.test(s.innerText.trim()))s.style.display="none"})).observe(document.body,{childList:true,subtree:true});
 ver(/ficha=/.test(location.hash)?"caso":"hoy");
 })();

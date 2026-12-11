@@ -1,4 +1,4 @@
-/* Despacho: clientes de iguala, bitácora, calendario con bolitas y acceso al portal con código.
+/* Despacho: clientes, bitácora, calendario con bolitas y acceso al portal con código.
    Independiente: todo vive en el navegador del abogado (localStorage). El portal del cliente
    recibe una copia cifrada con su código (AES-GCM, clave derivada con PBKDF2). */
 (function(){
@@ -8,7 +8,7 @@ const esc=s=>String(s??"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&g
 const ymd=x=>`${x.getFullYear()}-${String(x.getMonth()+1).padStart(2,"0")}-${String(x.getDate()).padStart(2,"0")}`;
 const hoy=()=>ymd(new Date());
 const PELOTA={nos:"Nosotros",cli:"El cliente",juz:"El juzgado",con:"La contraparte"};
-const KEY="despacho_v1";
+const KEY="despacho_v2";
 
 /* ---------- datos ---------- */
 function ejemplo(){
@@ -18,10 +18,10 @@ function ejemplo(){
      prox:{fecha:d(3),que:"Audiencia de pruebas"},
      bit:[{f:d(-20),t:"Presentamos la demanda y se admitió."},{f:d(-9),t:"El demandado fue emplazado en su domicilio."},{f:d(-2),t:"Contestaron la demanda; preparamos las pruebas para la audiencia."}]},
     {id:"a2",cliente:"Comercializadora Los Arcos, S.A. de C.V.",asunto:"Revisión de contrato de arrendamiento de bodega",exp:"Consultoría",pelota:"cli",tel:"",
-     prox:{fecha:d(1),que:"Nos mandan el contrato firmado"},
+     prox:{fecha:d(1),que:"Que mande el CLG"},
      bit:[{f:d(-5),t:"Enviamos el contrato revisado con 4 cambios sugeridos."}]},
     {id:"a3",cliente:"Laura Méndez Ochoa",asunto:"Usucapión de casa en Tlaquepaque",exp:"JCO 000/2026 Civil",pelota:"nos",tel:"",
-     prox:{fecha:d(6),que:"Presentar escrito de pruebas"},
+     prox:{fecha:d(6),que:"Solicitar más documentos"},
      bit:[{f:d(-14),t:"Recibimos su contrato y recibos; armamos la demanda."}]}
   ],accesos:[]};
 }
@@ -70,39 +70,28 @@ document.head.appendChild(st);
 
 /* ---------- sección ---------- */
 const sec=document.createElement("section");sec.className="panel";sec.id="s_despacho";
-const host=$("s_bandeja")||$("s_chat");host.parentNode.insertBefore(sec,host.nextSibling&&host.id==="s_bandeja"?host.nextSibling:host);
+const scal=document.createElement("section");scal.className="panel";scal.id="s_cal";
+const host=$("s_bandeja")||$("s_chat");host.parentNode.insertBefore(sec,host.nextSibling&&host.id==="s_bandeja"?host.nextSibling:host);sec.after(scal);
 
 function pinta(){
   const A=DB.asuntos,a=A.find(x=>x.id===SEL)||A[0];
   const orden=[...A].sort((x,y)=>(x.prox?.fecha||"9")<(y.prox?.fecha||"9")?-1:1);
   sec.innerHTML=`
-<div class="row" style="justify-content:space-between;align-items:flex-start">
- <div><h2>Despacho: clientes de iguala</h2>
- <p class="tiny">La bolita dice a quién le toca mover cada asunto. Todo se guarda en este navegador.</p></div>
- <div class="row small"><span><span class="bola nos"></span>Nosotros</span><span><span class="bola cli"></span>Cliente</span><span><span class="bola juz"></span>Juzgado</span><span><span class="bola con"></span>Contraparte</span></div>
-</div>
-<table class="tb" style="margin-top:12px"><thead><tr><th>Cliente y asunto</th><th>Le toca a</th><th>Lo que sigue</th></tr></thead><tbody>
-${orden.map(x=>`<tr data-id="${x.id}" class="${a&&x.id===a.id?"sel":""}" tabindex="0"><td><b>${esc(x.cliente)}</b><br><span class="tiny">${esc(x.asunto)} · ${esc(x.exp)}</span></td><td><span class="bola ${x.pelota}"></span>${PELOTA[x.pelota]}</td><td>${x.prox?.fecha?`${esc(x.prox.fecha)}<br><span class="tiny">${esc(x.prox.que)}</span>`:"—"}</td></tr>`).join("")}
-</tbody></table>
-<div class="row" style="margin-top:10px"><button id="d_nuevo">Nuevo asunto</button></div>
-
+<div class="row" style="justify-content:space-between"><h2 style="margin:0">Clientes</h2><button id="d_nuevo">Nuevo asunto</button></div>
 <div class="grid2">
- <div>
-  <h3>Calendario</h3>
-  <div class="row" style="justify-content:space-between;margin-bottom:8px"><button id="c_ant" aria-label="Mes anterior">‹</button><b>${MES.toLocaleDateString("es-MX",{month:"long",year:"numeric"})}</b><button id="c_sig" aria-label="Mes siguiente">›</button></div>
-  <div class="cal">${cal()}</div>
- </div>
- <div>${a?detalle(a):"<p class='muted'>Agrega un asunto.</p>"}</div>
-</div>
-
-<h3 style="margin-top:28px">Accesos al portal del cliente</h3>
-<p class="tiny">Cada acceso es una liga con la bitácora cifrada y un código de 6 dígitos. Manda la liga y el código en mensajes separados. Cada liga vale 30 días; si actualizas la bitácora, da acceso otra vez para que vea lo nuevo.</p>
-${DB.accesos.length?`<table class="tb"><thead><tr><th>Cliente</th><th>WhatsApp</th><th>Dado el</th><th>Código</th><th>Vence</th><th></th></tr></thead><tbody>
-${DB.accesos.map(x=>`<tr><td>${esc(x.cliente)}</td><td>${esc(x.tel||"—")}</td><td>${esc(x.f)}</td><td>${esc(x.codigo)}</td><td>${esc(x.vence||"")}</td><td><a href="${esc(x.liga)}" target="_blank" rel="noopener">Abrir</a></td></tr>`).join("")}</tbody></table>`:"<p class='muted small'>Todavía no das acceso a nadie.</p>"}
-<div id="d_acceso"></div>`;
+ <div><table class="tb"><thead><tr><th>Cliente</th><th>Pendiente</th></tr></thead><tbody>
+ ${orden.map(x=>`<tr data-id="${x.id}" class="${a&&x.id===a.id?"sel":""}" tabindex="0" title="Le toca a: ${PELOTA[x.pelota]}"><td><span class="bola ${x.pelota}"></span><b>${esc(x.cliente)}</b></td><td>${esc(x.prox?.que||"—")}</td></tr>`).join("")}
+ </tbody></table></div>
+ <div>${a?detalle(a):""}<div id="d_acceso"></div></div>
+</div>`;
+  pcal();
   eventos(a);
 }
-
+function pcal(){
+  scal.innerHTML=`<div class="row" style="justify-content:space-between;margin-bottom:12px"><h2 style="margin:0">${MES.toLocaleDateString("es-MX",{month:"long",year:"numeric"})}</h2><div class="row"><button id="c_ant" aria-label="Mes anterior">‹</button><button id="c_sig" aria-label="Mes siguiente">›</button></div></div><div class="cal">${cal()}</div>`;
+  $("c_ant").onclick=()=>{MES.setMonth(MES.getMonth()-1);pcal()};
+  $("c_sig").onclick=()=>{MES.setMonth(MES.getMonth()+1);pcal()};
+}
 function cal(){
   const y=MES.getFullYear(),m=MES.getMonth();
   const ini=new Date(y,m,1),off=(ini.getDay()+6)%7;
@@ -117,13 +106,12 @@ function cal(){
 }
 
 function detalle(a){
-  return `<h3>${esc(a.asunto)}</h3><p class="tiny" style="margin:0">${esc(a.cliente)} · ${esc(a.exp)}</p>
-<ul class="bit">${[...a.bit].sort((x,y)=>x.f<y.f?1:-1).map(b=>`<li><div class="f">${esc(b.f)}</div>${esc(b.t)}</li>`).join("")||"<li class='muted'>Sin entradas.</li>"}</ul>
+  return `<h3 style="margin:0">${esc(a.cliente)}</h3><p class="tiny" style="margin:0">${esc(a.asunto)}${a.exp?" · "+esc(a.exp):""}</p>
+<ul class="bit">${[...a.bit].sort((x,y)=>x.f<y.f?1:-1).map(b=>`<li><div class="f">${esc(b.f)}</div>${esc(b.t)}</li>`).join("")}</ul>
 <form class="frm" id="f_bit">
- <label class="small">Lo que hicimos hoy, en palabras para el cliente<textarea name="t" rows="2" required style="min-height:60px;width:100%"></textarea></label>
- <div class="row"><label class="small">Ahora le toca a <select name="p">${Object.entries(PELOTA).map(([k,v])=>`<option value="${k}" ${k===a.pelota?"selected":""}>${v}</option>`).join("")}</select></label></div>
- <div class="row"><label class="small">Siguiente fecha <input type="date" name="pf" value="${esc(a.prox?.fecha||"")}"></label><label class="small" style="flex:1">Qué pasa ese día <input name="pq" value="${esc(a.prox?.que||"")}" style="width:100%"></label></div>
- <div class="row"><button class="primary" type="submit">Guardar en la bitácora</button><button type="button" id="d_dar">Dar acceso al portal</button></div>
+ <textarea name="t" rows="2" required placeholder="Qué se hizo hoy" style="min-height:56px;width:100%"></textarea>
+ <div class="row"><input name="pq" value="${esc(a.prox?.que||"")}" placeholder="Pendiente" style="flex:1"><input type="date" name="pf" value="${esc(a.prox?.fecha||"")}" aria-label="Fecha"><select name="p" aria-label="Le toca a">${Object.entries(PELOTA).map(([k,v])=>`<option value="${k}" ${k===a.pelota?"selected":""}>${v}</option>`).join("")}</select></div>
+ <div class="row"><button class="primary" type="submit">Guardar</button><button type="button" id="d_dar">Dar acceso al portal</button></div>
 </form>`;
 }
 
@@ -132,8 +120,6 @@ function eventos(a){
     const go=()=>{SEL=tr.dataset.id;pinta()};
     tr.addEventListener("click",go);tr.addEventListener("keydown",e=>{if(e.key==="Enter")go()});
   });
-  $("c_ant").onclick=()=>{MES.setMonth(MES.getMonth()-1);pinta()};
-  $("c_sig").onclick=()=>{MES.setMonth(MES.getMonth()+1);pinta()};
   $("d_nuevo").onclick=()=>{
     const cliente=prompt("Cliente");if(!cliente)return;
     const asunto=prompt("Asunto (por ejemplo: Cobro de pagarés)")||"Asunto";
@@ -159,13 +145,13 @@ async function darAcceso(a){
   const abo=(new URLSearchParams(location.search).get("abogado")||"").replace(/\D/g,"");
   const datos={cliente:a.cliente,asuntos:DB.asuntos.filter(x=>x.cliente===a.cliente).map(x=>({asunto:x.asunto,exp:x.exp,pelota:x.pelota,prox:x.prox,bit:x.bit})),abogado:abo,generado:hoy(),vence};
   const liga=location.origin+"/portal#d="+await cifra(datos,codigo);
-  DB.accesos.unshift({cliente:a.cliente,tel,f:hoy(),codigo,liga,vence});guarda();pinta();
+  DB.accesos.unshift({cliente:a.cliente,tel,f:hoy(),codigo,liga,vence});guarda();
   const wa=t=>tel?`https://wa.me/52${tel}?text=${encodeURIComponent(t)}`:`https://wa.me/?text=${encodeURIComponent(t)}`;
-  $("d_acceso").innerHTML=`<div class="card"><p class="small" style="margin:0">Acceso listo para <b>${esc(a.cliente)}</b>. Código:</p>
+  $("d_acceso").innerHTML=`<div class="card"><p class="small" style="margin:0">Código de acceso de ${esc(a.cliente)}</p>
 <div class="codigo">${codigo}</div>
-<div class="row" style="margin-top:8px"><a class="tag" target="_blank" rel="noopener" href="${wa("Hola, aquí puede ver el avance de sus asuntos: "+liga)}">1. Mandar la liga por WhatsApp</a>
-<a class="tag" target="_blank" rel="noopener" href="${wa("Su código de acceso es "+codigo)}">2. Mandar el código</a>
-<a class="tag" target="_blank" rel="noopener" href="${esc(liga)}">Ver como cliente</a></div></div>`;
+<div class="row" style="margin-top:8px"><a class="tag" target="_blank" rel="noopener" href="${wa("Hola, aquí puede ver el avance de sus asuntos: "+liga)}">Mandar liga</a>
+<a class="tag" target="_blank" rel="noopener" href="${wa("Su código de acceso es "+codigo)}">Mandar código</a>
+<a class="tag" target="_blank" rel="noopener" href="${esc(liga)}">Abrir portal</a></div></div>`;
 }
 
 pinta();

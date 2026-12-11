@@ -154,7 +154,7 @@ body.cli .soloabo{display:none!important}
  <div>
   <div class="logo">Regulariza</div>
   <h1>Tu despacho, en bandeja de plata.</h1>
-  <p class="lede">Las fichas de tus clientes, tu iguala y lo que dicen las sentencias, en un lugar.</p>
+  <p class="lede">Las fichas de tus clientes y lo que dicen las sentencias, en un lugar.</p>
  </div>
  <a class="tag" href="/" target="_blank" rel="noopener">Ver lo que ve el cliente</a>
 </header>
@@ -191,14 +191,14 @@ body.cli .soloabo{display:none!important}
 </section>
 
 <section class="panel hidden" id="s_via">
- <h2>Tu camino para ponerlo a tu nombre</h2>
+ <h2>Camino</h2>
  <p class="muted small">Según tu relato y tus documentos. Entre paréntesis, cuántas sentencias públicas de los juzgados civiles de Guadalajara hay de cada vía. <span class="ver">por verificar</span> con tu abogado.</p>
  <div id="via"></div>
 </section>
 
 <section class="panel hidden" id="s_ruta">
  <div class="row" style="justify-content:space-between">
-  <h2>Tu ruta (usucapión)</h2>
+  <h2>Ruta</h2>
   <button id="b_reiniciar" class="small">Empezar de nuevo</button>
  </div>
  <p class="muted small">Cada paso viene del criterio de un litigante y de la ley. Lo marcado <span class="ver">por verificar</span> debe confirmarlo tu abogado antes de usarse.</p>
@@ -206,7 +206,7 @@ body.cli .soloabo{display:none!important}
 </section>
 
 <section class="panel hidden" id="s_sim">
- <h2>Simula tu juicio</h2>
+ <h2>Simulador</h2>
  <p class="muted small">Cada punto es un juicio real de usucapión de los juzgados civiles de Guadalajara (sentencia pública + boletín judicial). Los que se parecen a tu caso quedan al centro y en color.</p>
  <div class="lev">
   <div><label>Juzgado (te toca por turno)</label><select id="p_juz"></select></div>
@@ -249,7 +249,8 @@ body.cli .soloabo{display:none!important}
  <p class="tiny" style="margin-top:6px">Registro digital del Semanario Judicial de la Federación, tal como lo citan las sentencias. Toca un criterio para ver las sentencias que lo citan. Vigencia y clasificación (jurisprudencia o tesis aislada): <b>por verificar</b> en el SJF.</p>
  </div>
 
- <h3 style="margin-top:26px">Dónde se atora y dónde se cae un juicio de usucapión</h3>
+ <div hidden>
+ <h3>Dónde se atora</h3>
  <p class="tiny" id="emb_t"></p>
  <div class="stack" id="emb"></div>
  <div class="legend" id="emb_l"></div>
@@ -257,8 +258,8 @@ body.cli .soloabo{display:none!important}
 
  <h3 style="margin-top:26px">Después de la sentencia: apelación y amparo</h3>
  <div class="flow" id="post"></div>
- <p class="tiny" style="margin-top:6px">Según el boletín judicial: oficios de las Salas del Supremo Tribunal que confirman, revocan o modifican, y amparos.</p>
- <div class="row noprint" style="margin-top:24px"><button class="primary" id="b_plan">Armar mi plan antes de demandar</button><span class="tiny">Usa tu ruta y las palancas de arriba.</span></div>
+ </div>
+ <div class="row noprint" style="margin-top:24px"><button class="primary" id="b_plan">Armar el plan</button></div>
 </section>
 
 
@@ -271,8 +272,7 @@ body.cli .soloabo{display:none!important}
 </section>
 
 <section class="panel hidden plan" id="s_plan">
- <div class="row" style="justify-content:space-between"><h2>Tu plan antes de demandar</h2><div class="row noprint"><button id="b_print">Guardar PDF / imprimir</button><button id="b_copy">Copiar</button></div></div>
- <p class="muted small">No es una opinión jurídica: es lo que dicen la ley y los datos públicos sobre un caso como el tuyo, ordenado para que tú (o tu abogado) decidan. Cada punto trae su fuente.</p>
+ <div class="row" style="justify-content:space-between"><h2>Plan antes de demandar</h2><div class="row noprint"><button id="b_print">Guardar PDF / imprimir</button><button id="b_copy">Copiar</button></div></div>
  <div id="plan"></div>
  <div id="abo_box" class="hidden noprint" style="margin-top:22px;border-top:1px solid var(--rule);padding-top:18px">
   <div class="row" style="justify-content:space-between"><h3 style="margin:0">Para el abogado: borrador de demanda</h3><div class="row"><button class="primary" id="b_dem">Generar borrador</button><button id="b_doc" class="hidden">Descargar Word</button></div></div>
@@ -282,10 +282,6 @@ body.cli .soloabo{display:none!important}
  </div>
 </section>
 
-<footer>
- <p><b>Fuentes:</b> 975 versiones públicas de sentencias de usucapión del Consejo de la Judicatura del Estado de Jalisco y boletín judicial de los Juzgados 1.º a 13.º de lo Civil del primer partido judicial (2019 a 2026), unidos por número de expediente. Artículos citados del Código Civil del Estado de Jalisco.</p>
- <p><b>Límites:</b> clasificación automática con revisión en muestra; sólo se publican sentencias que causaron estado; los números pequeños se marcan como insuficientes. Esto no es asesoría legal: es información para que llegues mejor preparado con tu abogado.</p>
-</footer>
 </div>
 
 <script>
@@ -385,7 +381,7 @@ function plan(quiet){const f=F(),R=RES,D=CRU.demandados,K=CRU.clave,an=R.analiza
  const it=(t,ev,src)=>`<div class="it"><div><div>${t}</div>${ev?`<div class="ev">${ev}${src?`<span class="src">${src}</span>`:""}</div>`:""}</div></div>`;
  const resp=ORDEN.filter(id=>FLUJO.nodos[id].opciones&&ANS[id]!=null).map(id=>`<li>${FLUJO.nodos[id].pregunta} <b>${FLUJO.nodos[id].opciones[ANS[id]].t}</b></li>`).join("");
  const alertas=ORDEN.filter(id=>FLUJO.nodos[id].tipo==="alerta").map(id=>`<li>${FLUJO.nodos[id].titulo}</li>`).join("");
- let h=`<h3>Tu caso, según tus respuestas</h3><ul class="small">${resp||"<li>No contestaste la ruta; el plan usa datos generales.</li>"}</ul>${alertas?`<div class="card alerta"><b>Alertas de tu ruta</b><ul>${alertas}</ul></div>`:""}`;
+ let h=``;
  // a quién demandar
  h+=`<h3>A quién llamar a juicio</h3>`;
  const tit=A("registro");
