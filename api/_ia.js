@@ -13,13 +13,13 @@ export async function ia(messages, { json = false, max = 900 } = {}) {
       const r = await fetch("https://openrouter.ai/api/v1/chat/completions", {
         method: "POST", signal: ctl.signal,
         headers: { "Authorization": `Bearer ${KEY}`, "Content-Type": "application/json", "X-Title": "Simulador de litigio" },
-        body: JSON.stringify({ model, temperature: 0.1, max_tokens: max, messages })
+        body: JSON.stringify({ model, temperature: 0.1, max_tokens: Math.max(max, 1500), messages })
       });
       clearTimeout(t);
       if (!r.ok) { ULTIMO.errores.push(model + ": HTTP " + r.status + " " + (await r.text()).slice(0, 160)); continue; }
       const j = await r.json(); const msg = j?.choices?.[0]?.message || {}; const txt = msg.content || "";
       if (!txt.trim()) { ULTIMO.errores.push(model + ": vacío"); continue; }
-      if (json) { const m = txt.match(/\{[\s\S]*\}/); if (!m) continue; try { return { model, data: JSON.parse(m[0]) }; } catch { continue; } }
+      if (json) { const m = txt.match(/\{[\s\S]*\}/); if (!m) { ULTIMO.errores.push(model + ": sin JSON"); continue; } try { return { model, data: JSON.parse(m[0]) }; } catch { ULTIMO.errores.push(model + ": JSON roto"); continue; } }
       return { model, text: txt.trim() };
     } catch (e) { ULTIMO.errores.push(model + ": " + (e.name || "error")); continue; }
   }

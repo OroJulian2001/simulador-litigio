@@ -119,7 +119,7 @@ async function repreguntas(d){const Q=[];
  if(d.fecha_cierta!=="sí")Q.push({k:"ratificado",q:"No veo que este contrato se haya firmado ante notario o ratificado. ¿Lo llevaron con algún notario, juez o al Registro?",o:["Sí","No","No sé"]});
  Q.push({k:"precio",q:"¿Ya pagaste todo el precio? ¿Tienes recibos o transferencias?",o:["Sí, todo y tengo recibos","Sí, pero sin recibos","Me falta pagar"]});
  if(d.titular)Q.unshift({k:"titular",q:`Según el documento, el inmueble está a nombre de ${d.titular}. ¿Es quien te lo vendió?`,o:["Sí","No","No sé"]});
- try{const ctl=new AbortController();setTimeout(()=>ctl.abort(),12000);const r=await fetch("api/repregunta",{method:"POST",signal:ctl.signal,headers:{"Content-Type":"application/json"},body:JSON.stringify({doc:d,respuestas:F.respuestas})});
+ try{const ctl=new AbortController();setTimeout(()=>ctl.abort(),30000);const r=await fetch("api/repregunta",{method:"POST",signal:ctl.signal,headers:{"Content-Type":"application/json"},body:JSON.stringify({doc:d,respuestas:F.respuestas})});
   if(r.ok){const j=await r.json();(j.preguntas||[]).forEach((p,i)=>Q.push({k:"ia_"+i,q:p.q,o:(p.opciones&&p.opciones.length?p.opciones:["Sí","No","No sé"]).slice(0,4),ia:true}))}}catch(e){}
  const vistos=new Set();for(const p of Q.slice(0,5)){const key=norm(p.q).slice(0,40);if(vistos.has(key))continue;vistos.add(key);await bot(p.q);F.respuestas["doc_"+p.k]=p.q+" → "+await ask(p.o)}}
 function resumenDoc(d){const L=[["Es",d.tipo],["Fecha",d.fecha],["Vende o cede",d.transmite],["Compra o recibe",d.adquiere],["Superficie",d.superficie],["Titular registral",d.titular],["Firmas",d.firmas],["Fecha cierta",d.fecha_cierta]].filter(x=>x[1]);
