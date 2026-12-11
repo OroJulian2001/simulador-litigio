@@ -4,13 +4,15 @@ export const MODELOS = (process.env.OPENROUTER_MODELS || "google/gemma-4-31b-it:
 export const ULTIMO = { errores: [] };
 export async function ia(messages, { json = false, max = 900 } = {}) {
   ULTIMO.errores = [];
-  if (!process.env.OPENROUTER_API_KEY) { ULTIMO.errores.push("sin_llave"); return null; }
+  const KEY = String(process.env.OPENROUTER_API_KEY || "").replace(/^["'\s]+|["'\s]+$/g, "");
+  if (!KEY) { ULTIMO.errores.push("sin_llave"); return null; }
+  if (!/^sk-or-/.test(KEY)) ULTIMO.errores.push("la llave no empieza con sk-or- (largo " + KEY.length + ")");
   for (const model of MODELOS) {
     try {
       const ctl = new AbortController(); const t = setTimeout(() => ctl.abort(), 25000);
       const r = await fetch("https://openrouter.ai/api/v1/chat/completions", {
         method: "POST", signal: ctl.signal,
-        headers: { "Authorization": `Bearer ${process.env.OPENROUTER_API_KEY}`, "Content-Type": "application/json", "X-Title": "Simulador de litigio" },
+        headers: { "Authorization": `Bearer ${KEY}`, "Content-Type": "application/json", "X-Title": "Simulador de litigio" },
         body: JSON.stringify({ model, temperature: 0.1, max_tokens: max, messages })
       });
       clearTimeout(t);

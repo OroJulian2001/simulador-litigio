@@ -161,6 +161,7 @@ $("b_doc").onclick=()=>{const html=`<html xmlns:o="urn:schemas-microsoft-com:off
 const $=s=>document.getElementById(s),esc=s=>String(s??"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c])),norm=t=>(t||"").toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g,"");
 const m=location.hash.match(/ficha=([A-Za-z0-9_-]+)/);if(!m)return;
 let F;try{const b=atob(m[1].replace(/-/g,"+").replace(/_/g,"/"));F=JSON.parse(new TextDecoder().decode(Uint8Array.from(b,c=>c.charCodeAt(0))))}catch(e){return}
+try{const B=JSON.parse(localStorage.getItem("bandeja")||"[]");if(!B.find(x=>x.h===m[1]))B.unshift({h:m[1],nombre:F.nombre,fecha:F.fecha,via:F.via_nombre,docs:(F.docs||[]).length});localStorage.setItem("bandeja",JSON.stringify(B.slice(0,30)))}catch(e){}
 const R=F.respuestas||{};
 const LBL={tipo:"Inmueble",causa:"Cómo lo adquirió",doc_causa:"Documento de la causa",desde:"Posee desde",registro:"Registro Público",vendedor:"Vendedor",localizable:"Titular localizable",reclamo:"Reclamos o demandas",servicios:"Predial, agua o luz",testigos:"Testigos",certificado:"Certificado registral"};
 const filas=Object.entries(R).map(([k,v])=>k.startsWith("doc_")&&k!=="doc_causa"?`<tr><td>Sobre su documento</td><td>${esc(v)}</td></tr>`:`<tr><td>${esc(LBL[k]||k)}</td><td>${esc(v)}</td></tr>`).join("");
@@ -241,4 +242,23 @@ function revisa(texto,origen){const x=norm(texto);const res=PUNTOS.map(p=>({...p
  $("rev").querySelectorAll("button[data-q]").forEach(b=>b.onclick=()=>{$("q").value=b.dataset.q;$("b_q").click();$("s_chat").scrollIntoView({behavior:"smooth"})})}
 $("f_dem").onchange=async e=>{const f=e.target.files[0];e.target.value="";if(!f)return;$("dem_st").textContent="Leyendo "+f.name+"…";try{const t=await leer(f);$("dem_st").textContent=`${f.name}: ${t.split(/\s+/).length} palabras leídas.`;revisa(t,f.name)}catch(err){$("dem_st").textContent="No pude leer el archivo."}};
 $("b_dem_usar").onclick=()=>{if(!$("demanda").innerText.trim()){$("b_plan").click();setTimeout(()=>{$("b_dem").click();setTimeout(()=>{revisa($("demanda").innerText,"borrador generado");$("s_rev").scrollIntoView({behavior:"smooth"})},300)},300);return}revisa($("demanda").innerText,"borrador generado")};
+})();
+
+/* ---------- Vista de abogado: bandeja de fichas (/abogado) ---------- */
+(function(){
+const $=s=>document.getElementById(s),esc=s=>String(s??"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const q=new URLSearchParams(location.search);if(q.get("modo")!=="abo"||/ficha=/.test(location.hash))return;
+document.querySelector('#modo button[data-m="abo"]').click();
+const EJ={nombre:"Mario Pérez Ruiz",tel:"3312345678",fecha:new Date().toISOString().slice(0,10),via:"usu",via_nombre:"usucapión",relato:"Mi tío me vendió la casa en 2014; la señora que aparece en el Registro ya no vive ahí.",notas:[],
+ respuestas:{tipo:"Casa o terreno en ciudad",causa:"Lo compré",doc_causa:"Sí, el original",doc_mismo_vendedor:"Aquí dice que quien vende es ROBERTO GARCIA LOPEZ. ¿Es la misma persona que aparece como dueña en el Registro? → No, es otra persona",doc_ratificado:"No veo que este contrato se haya ratificado. ¿Lo llevaron con algún notario, juez o al Registro? → No",doc_precio:"¿Ya pagaste todo el precio? → Sí, todo y tengo recibos",desde:"2014",registro:"De otra persona",localizable:"No",reclamo:"Nunca",servicios:"A mi nombre",testigos:"Sí",certificado:"No, me falta sacarlo"},
+ docs:[{rol:"causa",estado:"Sí, el original",tipo:"contrato privado de compraventa",fecha:"2014-03-15",transmite:"ROBERTO GARCIA LOPEZ",adquiere:"MARIO PEREZ RUIZ",superficie:"160 metros cuadrados",firmas:"sí",fecha_cierta:"no se ve"}]};
+const cod=o=>{const b=new TextEncoder().encode(JSON.stringify(o));let s="";b.forEach(x=>s+=String.fromCharCode(x));return btoa(s).replace(/\+/g,"-").replace(/\//g,"_").replace(/=+$/,"")};
+let B=[];try{B=JSON.parse(localStorage.getItem("bandeja")||"[]")}catch(e){}
+const sec=document.createElement("section");sec.className="panel";sec.id="s_bandeja";
+sec.innerHTML=`<div class="row" style="justify-content:space-between;align-items:flex-start"><div><h2>Bandeja de fichas</h2><p class="tiny">Cada cliente que termina la conversación en <a href="cliente">/cliente</a> te manda su ficha por WhatsApp; al abrirla queda aquí.</p></div><div class="row"><a class="tag" href="cliente" target="_blank" rel="noopener">Abrir la vista del cliente</a></div></div>
+<table class="tb" style="margin-top:8px"><thead><tr><th>Cliente</th><th>Recibida</th><th>Camino probable</th><th>Documentos</th><th></th></tr></thead><tbody>
+${B.map(x=>`<tr><td><b>${esc(x.nombre)}</b></td><td>${esc(x.fecha)}</td><td>${esc(x.via)}</td><td>${x.docs}</td><td><a href="#ficha=${x.h}" data-h="${x.h}">Abrir ficha</a></td></tr>`).join("")}
+<tr><td><b>${EJ.nombre}</b> <span class="ver">ejemplo</span></td><td>${EJ.fecha}</td><td>${EJ.via_nombre}</td><td>1</td><td><a href="#ficha=${cod(EJ)}" data-h="ej">Abrir ficha</a></td></tr></tbody></table>`;
+const host=$("s_chat");host.parentNode.insertBefore(sec,host);
+sec.querySelectorAll("a[data-h]").forEach(a=>a.setAttribute("href",location.pathname+a.getAttribute("href")));
 })();
