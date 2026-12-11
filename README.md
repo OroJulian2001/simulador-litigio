@@ -8,6 +8,12 @@ Hecho en el Legal AI Hackathon de Lawgic (11 de diciembre de 2026).
 - Regularizar una casa por usucapión parece sencillo y no lo es: se pierde por la causa generadora, la buena fe, el tiempo, los testigos… y por errores de forma, como no demandar a todos los que debían ser llamados.
 - Nadie mide cómo resuelven los juzgados, cuánto tardan ni qué pasa en la apelación. La IA genérica responde cosas que no pasan en la práctica.
 
+## Lo nuevo: "Regulariza"
+- **Dictado por voz** (reconocimiento de voz del navegador) y **documentos con OCR en el navegador** (Tesseract.js / pdf.js): contrato, escritura, certificado del Registro. Extrae fechas, partes, superficie, folio y si hay fecha cierta.
+- **Tu camino:** proforma, usucapión, información de dominio, sucesión o vía agraria, con cuántas sentencias públicas hay de cada una.
+- **Pregúntale a las sentencias:** búsqueda BM25 sobre 1,700 fragmentos de 69 sentencias reales; una IA gratuita contesta sólo con esos fragmentos y cita expediente y juzgado con liga al PDF oficial. Sin IA, muestra los pasajes tal cual.
+- **Modo abogado:** borrador de demanda de usucapión (partes con litisconsorcio y Registro Público, prestaciones, hechos, pruebas, criterios más citados) descargable en Word, y las defensas probables de la contraparte según por qué se han caído los juicios.
+
 ## Qué hace
 1. **Cuéntanos qué pasó.** Una IA gratuita (OpenRouter, cascada de modelos `:free`) sólo ordena tu relato en datos; si falla, reglas locales. No da opinión jurídica.
 2. **Tu ruta.** Árbol de decisión escrito por un litigante (`data/flujo_usucapion.json`), con los artículos del Código Civil del Estado de Jalisco (arts. 856–899) y alertas: tierra ejidal, poseedor derivado, mala fe, interrupción, titular registral distinto, copropiedad. Lo dudoso va marcado *por verificar*.
